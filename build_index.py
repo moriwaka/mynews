@@ -17,7 +17,7 @@ def extract_meta(text: str, date_str: str) -> tuple[str, str, int]:
     title = html.unescape(m_title.group(1)).strip() if m_title else f"テックニュースまとめ — {date_str}"
     m_desc = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', text, re.I)
     desc = html.unescape(m_desc.group(1)).strip() if m_desc else ""
-    count = len(re.findall(r'<article\s+class="item"', text))
+    count = len(re.findall(r'<(?:article|div)\s+class="item"', text))
     return title, desc, count
 
 
