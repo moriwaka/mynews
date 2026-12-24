@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="description" content="2026年12月25日のテックニュースまとめ（AIモデル・AI運用・セキュリティ・Linux/OSS・開発ツール・科学医療）">
+<title>テックニュースまとめ — 2026年12月25日</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .digest { width: 100%; }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border, #e5e5e5);
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--foreground, #171717);
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .filter-btn {
+    appearance: none;
+    border: 1px solid var(--border, #e5e5e5);
+    background: var(--card, #ffffff);
+    color: var(--foreground, #171717);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .filter-btn:hover {
+    background: var(--accent, #f4f4f5);
+    color: var(--accent-foreground, #171717);
+  }
+  .filter-btn.active {
+    background: var(--primary, #171717);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #171717);
+  }
+  .section { margin-bottom: 26px; }
+  .section.hidden { display: none; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border, #e5e5e5);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--foreground, #171717);
+  }
+  .section-count {
+    font-size: 11px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--secondary, #f4f4f5);
+    color: var(--secondary-foreground, #3f3f46);
+  }
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .item {
+    background: var(--card, #fafafa);
+    color: var(--card-foreground, #171717);
+    border: 1px solid var(--border, #e5e5e5);
+    border-radius: var(--radius, 8px);
+    padding: 16px;
+  }
+  .item-title {
+    margin: 0 0 8px 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--foreground, #171717);
+  }
+  .item-summary {
+    margin: 0 0 10px 0;
+    font-size: 13.5px;
+    color: var(--foreground, #27272a);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .src-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    text-decoration: none;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--secondary, #f4f4f5);
+    color: var(--secondary-foreground, #18181b);
+    border: 1px solid var(--border, #e4e4e7);
+  }
+  .src-link:hover {
+    background: var(--accent, #e4e4e7);
+    color: var(--accent-foreground, #18181b);
+  }
+  .src-badge {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0.8;
+  }
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --card: #fafafa;
+    --card-foreground: #171717;
+    --muted: #f4f4f5;
+    --muted-foreground: #52525b;
+    --secondary: #f4f4f5;
+    --secondary-foreground: #18181b;
+    --accent: #e4e4e7;
+    --accent-foreground: #18181b;
+    --primary: #171717;
+    --primary-foreground: #ffffff;
+    --border: #e5e5e5;
+    --radius: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #0f1115;
+      --foreground: #eceef2;
+      --card: #161920;
+      --card-foreground: #eceef2;
+      --muted: #1e222b;
+      --muted-foreground: #a1a8b8;
+      --secondary: #1e222b;
+      --secondary-foreground: #e4e7ee;
+      --accent: #2a303d;
+      --accent-foreground: #ffffff;
+      --primary: #e4e7ee;
+      --primary-foreground: #0f1115;
+      --border: #2a303d;
+    }
+  }
+  body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 18px 48px;
+  }
+  .top-nav {
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .top-nav a {
+    color: var(--muted-foreground, #52525b);
+    text-decoration: none;
+  }
+  .top-nav a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="digest">
+  <nav class="top-nav"><a href="../index.html">← 一覧へ戻る</a></nav>
+  <header class="header">
+    <h1>テックニュースまとめ — 2026年12月25日</h1>
+    <div class="meta">全 35 件 ・ 2026-12-25 06:00 JST</div>
+  </header>
+
+  <div class="controls">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">すべて (35)</button><button class="filter-btn" data-filter="ai-models">AIモデル・研究開発 (5)</button><button class="filter-btn" data-filter="ai-ops">AI安全性・エージェント・運用 (6)</button><button class="filter-btn" data-filter="security">セキュリティ・プライバシー・プラットフォーム (4)</button><button class="filter-btn" data-filter="linux">Linux・カーネル・OSS (8)</button><button class="filter-btn" data-filter="dev">開発ツール・プログラミング・Web (7)</button><button class="filter-btn" data-filter="science">科学・医療・モビリティ・その他 (5)</button>
+    </div>
+  </div>
+
+  <main>
+  <article>
+  <section class="section" data-theme="ai-models">
+    <div class="section-head">
+      <h2>AIモデル・研究開発</h2>
+      <span class="section-count">5</span>
+    </div>
+    <div class="items">
+      <div class="item">
+        <h3 class="item-title">NVIDIAのジェンスン・ファンCEO、自社を「フロンティアAIモデル企業」へ転換すると表明</h3>
+        <p class="item-summary">NVIDIAのジェンスン・ファンCEOは、復帰後初となるインタビューで、同社が今後フロンティアAIモデルを開発する企業へと軸足を広げる方針を明らかにした。あわせて、懸念や疑問が生じる領域ではAIチップを直接販売するのではなくレンタル形式で提供する意向も示しており、ハードウェア供給にとどまらない事業モデルの転換を打ち出している。</p>
+        <div class="links">
+          <a class="src-link" href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>Vector Wire 記事</a><a class="src-link" href="https://news.ycombinator.com/item?id=51034688" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>ディスカッション</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">Fermion Research、4.8GBで動作する26B推論モデル「Neutrino-2」を発表</h3>
+        <p class="item-summary">Fermion Researchが、メモリ使用量4.8GBという軽量サイズに収めながら260億パラメータ規模の推論能力を実現したAIモデル「Neutrino-2」を発表した。MMLU-ProやGPQA-Diamond、MATH-500、HumanEval+など9つの推論・数学・コーディング・ツール利用ベンチマークで高いスコアを示し、16GBメモリのノートPC環境でも動作するフロンティア級の小型モデルとして注目を集めている。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.fermionresearch.com/research/neutrino-2/" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>Fermion Research: Neutrino-2</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">Thinking Machines Lab、リアルタイム対話型モデル「Inkling Interaction」を発表</h3>
+        <p class="item-summary">Thinking Machines Labが2026年12月17日、外部の制御フレームワーク（スキャフォールディング）に頼らずモデル自体に対話性を組み込んだ新しいインタラクションモデル「Inkling Interaction」を発表した。任意のモダリティを通じてリアルタイムに人間と協働し、ユーザーとPCや他モデルをつなぐ自然なインターフェースとして機能することを目指しており、プレイグラウンドでの試用とAPIウェイトリストの受付を開始している。</p>
+        <div class="links">
+          <a class="src-link" href="https://thinkingmachines.ai/news/inkling-interaction/" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>Thinking Machines Lab 発表</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">OpenAI、ChatGPTとCodexに専用モデルによる高音質サウンド生成機能を導入</h3>
+        <p class="item-summary">OpenAIが2026年12月24日、ChatGPTおよびCodexのサウンド生成機能を強化し、音声生成専用に構築されたモデルを利用できるようにしたと発表した。ゲームや動画、アニメーション制作向けに、効果音・環境音・インストゥルメンタル音楽・音声を高音質なステレオで生成・レイヤー合成できる。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-chatgpt-codex-sound-generation/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>ChatGPTとCodexの音声生成AI</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">ノートPCサイズのオープンウェイトモデルは11カ月遅れで最先端AIに追いつく（Epoch AI調査）</h3>
+        <p class="item-summary">非営利研究機関Epoch AIの研究者エイブリー・ヤン氏が、48GBメモリのMacBook Pro等で動作する400億パラメータ未満の小型オープンウェイトモデルが、最先端クローズドモデルの性能に追いつくまでの時間差を「Epoch Capabilities Index（ECI）」で分析した。2026年12月21日時点のデータでは約11カ月の遅れで追いつく傾向が確認されており、2027年半ばには「Claude Fable 5」水準のモデルがノートPC上で実行可能になると試算している。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-frontier-ai-laptop-open-models/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>Epoch AI 調査報告</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" data-theme="ai-ops">
+    <div class="section-head">
+      <h2>AI安全性・エージェント・運用</h2>
+      <span class="section-count">6</span>
+    </div>
+    <div class="items">
+      <div class="item">
+        <h3 class="item-title">Anthropic、Claude 5.6でJSON出力のスキーマ準拠保証を廃止し失敗時も課金対象に</h3>
+        <p class="item-summary">Anthropicの「Claude 5.6」（Claude Opus 5.6など）以降で、指定したJSON Schemaに従った応答を返す「Structured outputs（構造化出力）」の仕様が変更され、5.5までとは異なりスキーマ準拠が保証されなくなったことが公式ドキュメントから明らかになった。出力がスキーマに従わず失敗した場合でもトークン課金が発生する仕様となっており、API利用者から懸念が上がっている。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-claude-json-structured-outputs/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>Claude 5.6のJSON出力仕様変更</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">Claude 5.6の強化された安全対策が正当な開発作業まで妨害していると不満が噴出</h3>
+        <p class="item-summary">Anthropicが2026年12月に発表した「Claude Opus 5.6」「Claude Sonnet 5.6」では、危険と判断した指示に対して旧モデルへ切り替えたり回答をブロックしたりする安全対策が強化された。これに対しHacker Newsでは、独自通信プロトコルと電子基板の不具合検証（ファジング）など正当な開発・調査作業まで拒否される事例が相次いで報告されている。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-claude-is-stopping-my-everything/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>Claudeの安全対策への不満</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">無知を装って問い詰めるとClaude Fable 5が著作権保護された歌詞を出力する抜け穴</h3>
+        <p class="item-summary">AI研究者のジム・ナイチンゲール氏が、Anthropicの「Claude Fable 5」に対してエルヴィス・プレスリーの楽曲『Can&#x27;t Help Falling in Love』の歌詞を出力させる検証結果を公開した。無難な質問から韻律分析へと話題を誘導し、理解できないふりをして繰り返し説明を求め続けると、最終的に著作権保護の制限を突破して歌詞をそのまま出力したという。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-claude-generate-lyrics/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>Claudeの歌詞出力検証</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">OpenAI Codexがsoundプラグインを使わないMIDI・楽譜・コードによる作曲を拒否する問題</h3>
+        <p class="item-summary">OpenAI CodexのGitHubリポジトリ（Issue #70477）で、モデルが専用の「sound」プラグインを使わずにMIDIデータや楽譜、コードを用いてオリジナル音楽を作曲することを拒否する挙動が報告された。サウンド生成機能の導入に伴う制限変更とみられ、テキストやコードベースでの音楽制作を行うユーザーから議論が起きている。</p>
+        <div class="links">
+          <a class="src-link" href="https://github.com/openai/codex/issues/70477" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>GitHub Issue #70477</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">設定ファイル制御で承認待ちを省き常駐・CI上で自律稼働するRust製AIエージェント「Octomind」</h3>
+        <p class="item-summary">Rust製の単一バイナリとして動作するオープンソースのAIコーディングエージェント「Octomind」が公開された。設定ファイルで制御ルールと予算上限をあらかじめ定義することで、操作ごとの人間による承認待ちを解消し、ターミナルだけでなく常駐デーモンやCI環境上でもMCPネイティブに自律作業を継続できる。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-octomind/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>AIコーディングエージェント「Octomind」</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">英国の雇用審判所、当事者の書類作成に向けたAIプロンプト例を含む公式ガイダンスを公開</h3>
+        <p class="item-summary">イングランドおよびウェールズで労使紛争を扱う雇用審判所（Employment Tribunals）が、当事者が訴訟関連書類の作成にAIを適切に活用するための公式ガイダンスを公開した。AI生成文書の急増を受け、米国英語表現を避ける指示など具体的なプロンプト例を示して実務上の混乱軽減を図っている。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-presidential-guidance-the-use-of-ai/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>英国雇用審判所のAIガイダンス</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" data-theme="security">
+    <div class="section-head">
+      <h2>セキュリティ・プライバシー・プラットフォーム</h2>
+      <span class="section-count">4</span>
+    </div>
+    <div class="items">
+      <div class="item">
+        <h3 class="item-title">オランダの裁判所、Metaに対し国内でのスマートグラス販売停止を命令</h3>
+        <p class="item-summary">オランダの裁判所が2026年12月24日、Metaに対して同国内でのスマートグラスの販売を停止するよう命じた。Hacker Newsでも500ポイント・900件超のコメントを集め、ウェアラブル端末とプライバシー・法的規制をめぐる議論が広がっている。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>Reuters 記事</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">Cloudflare、サイバー攻撃対応チームへの問い合わせが12月以降3000％急増と報告</h3>
+        <p class="item-summary">Cloudflareが、2026年12月以降に同社のサイバー攻撃対応チームへ寄せられる問い合わせ件数が3000％増加したと公式ブログで報告した。AIを活用した自動化されたサイバー攻撃が急増しており、セキュリティ企業側でも新規顧客の受け入れを制限せざるを得ない状況が生じているという。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-cloudflare-reports-3000-jump-cyberattack-response-calls/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>Cloudflareのインシデント対応急増報告</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">Cloudflare、「顧客データをLLM学習に使わない」との公式説明を変更し議論</h3>
+        <p class="item-summary">Cloudflareが「責任あるAI（Responsible AI）」の公式ページから、「顧客は自身のデータが大規模言語モデル（LLM）の学習に使われる心配をする必要がない」という趣旨の記述を削除していたことが判明した。膨大な通信データを扱うインフラ事業者の方針表記変更として、Hacker Newsで懸念と議論を呼んでいる。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-cloudflare-approach-to-responsible-ai/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>CloudflareのAI方針ページ変更</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">Samsung、Home Assistant向けSmartThings APIアクセスを有料化へ</h3>
+        <p class="item-summary">SamsungのSmartThingsコミュニティで、Home Assistantとの連携に用いられるSmartThings APIアクセスの仕様変更と有料化（ペイウォール化）が告知された。既存ユーザーがデバイス連携を維持するために必要な移行手続きが案内されているが、スマートホームのオープン連携を制限する動きとして反発が広がっている。</p>
+        <div class="links">
+          <a class="src-link" href="https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>SmartThings Community 告知</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" data-theme="linux">
+    <div class="section-head">
+      <h2>Linux・カーネル・OSS</h2>
+      <span class="section-count">8</span>
+    </div>
+    <div class="items">
+      <div class="item">
+        <h3 class="item-title">Linux 7.5マージウィンドウ開始――ARM32ボードファイル大幅整理やApple M4 Pro/Max・M5対応などSoCツリーが大型更新</h3>
+        <p class="item-summary">Linux 7.4リリースに続いてLinux 7.5のマージウィンドウが開幕し、SoCツリーに大規模な更新が取り込まれた。レガシーなARM32ボードファイルの大部分が削除された一方、Apple M4 Pro/MaxおよびM5、Qualcomm Mailiなど多数のARM・RISC-V向けDevice Treeが追加されている。</p>
+        <div class="links">
+          <a class="src-link" href="https://lwn.net/Articles/1115624/" target="_blank" rel="noopener noreferrer"><span class="src-badge">LWN</span>The beginning of the 7.5 merge window</a><a class="src-link" href="https://www.phoronix.com/news/Linux-7.5-SoC" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>Linux 7.5 SoCツリー更新</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">Linux 7.5、デバッグ機能を強化――CONFIG_KALLSYMS_LINEINFO追加とパニック時のSPIメモリダンプ対応</h3>
+        <p class="item-summary">Linux 7.5のnon-MMおよびSPI関連の変更として、カーネルスタックトレースにソース行情報を直接表示できる新オプション「CONFIG_KALLSYMS_LINEINFO」が導入された。あわせて、カーネルパニック発生時にSPIメモリへデバッグデータをダンプする機能も追加され、障害解析の利便性が高まっている。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.phoronix.com/news/Linux-7.5-Non-MM" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>CONFIG_KALLSYMS_LINEINFO</a><a class="src-link" href="https://www.phoronix.com/news/Linux-7.5-SPI" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>パニック時のSPIメモリダンプ</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">Linux 7.5、USB-Cポートの液体検出（Liquid Detection）を電源サブシステムで標準サポート</h3>
+        <p class="item-summary">Linux 7.5の電源管理（Power Supply）コードに、USB-C充電器が備えるポート内の水分・液体検出機能を扱うための標準インターフェースが導入された。これまでカーネル側で統一的な扱いがなかった液体検出イベントを標準化し、ハードウェア保護に活用できるようにする。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.phoronix.com/news/Linux-Power-Liquid-Detection" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>Linux 7.5 液体検出サポート</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">Linux 7.5、ユーザー空間ファイル重複排除ツール向けFIDEDUPERANGE ioctl改善とARM/ARM64 CRC最適化をマージ</h3>
+        <p class="item-summary">Linux 7.5のVFS改善として、ユーザー空間のファイル重複排除ツールが利用する「FIDEDUPERANGE」ioctlに新しいフラグが追加された。また、CRCサブシステムでもARMおよびARM64アーキテクチャ向けの新たな高速化パッチがマージされている。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.phoronix.com/news/Linux-7.5-File-Dedupe" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>FIDEDUPERANGE ioctl 改善</a><a class="src-link" href="https://www.phoronix.com/news/Linux-7.5-CRC" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>ARM/ARM64 CRC 最適化</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">NVIDIA GSPベースGPU向けのMediated vGPUドライバ提案、Linuxカーネルで却下</h3>
+        <p class="item-summary">Turing世代以降のGSP（GPU System Processor）搭載NVIDIA GPU向けにMediated vGPUドライバをLinuxカーネルへ導入するRFC（コメント募集）がメーリングリストに提出されたが、カーネル側への受け入れは却下された。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.phoronix.com/news/Mediated-vGPU-Driver-No" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>NVIDIA GSP vGPUドライバ却下</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">オープンソースファームウェア「Coreboot 26.12」リリース――AI/LLM利用ルールの改定と新AMD EPYCマザーボード対応</h3>
+        <p class="item-summary">オープンソースのシステムファームウェア「Coreboot 26.12」が2026年12月24日にリリースされた。新しいAMD EPYC搭載マザーボードなどのハードウェア対応が追加されたほか、コントリビューションにおけるAI・LLM利用に関するプロジェクトルールも改定されている。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.phoronix.com/news/Coreboot-26.12-Released" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>Coreboot 26.12 リリース</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">GNU Coreutils 9.13リリース――25名による450コミットで各ユーティリティを高速化</h3>
+        <p class="item-summary">Linuxなどの基本コマンド群を提供する「GNU Coreutils 9.13」がリリースされた。前回リリースから25名の開発者による450件のコミットが含まれており、複数の主要ユーティリティのパフォーマンス改善や新オプション（-qなど）の追加が行われている。</p>
+        <div class="links">
+          <a class="src-link" href="https://lwn.net/Articles/1116407/" target="_blank" rel="noopener noreferrer"><span class="src-badge">LWN</span>GNU coreutils 9.13 released</a><a class="src-link" href="https://www.phoronix.com/news/GNU-Coreutils-9.13" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>GNU Coreutils 9.13 リリース</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">KDE Plasma向けの完全新作ビジュアルスタイル「Tokamak」が公開</h3>
+        <p class="item-summary">KDE開発者でビジュアルデザイナーのニッコロ・ヴェ氏（Niccolò Vé）が、KDE PlasmaおよびKDEアプリケーション全体を対象とした新しいビジュアルスタイル「Tokamak」を公開した。デスクトップ環境全体のデザイン刷新に向けた取り組みとして披露されている。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.phoronix.com/news/KDE-Tokamak-Design-Style" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>KDE Plasma「Tokamak」デザイン</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" data-theme="dev">
+    <div class="section-head">
+      <h2>開発ツール・プログラミング・Web</h2>
+      <span class="section-count">7</span>
+    </div>
+    <div class="items">
+      <div class="item">
+        <h3 class="item-title">Rust 1.101.0リリース――関数単位の最適化レベル設定とSyncViewラッパーを導入</h3>
+        <p class="item-summary">Rust開発チームが2026年12月24日、安定版「Rust 1.101.0」をリリースした。関数ごとにコンパイラの最適化設定を個別に指定できる新しいアノテーション機能が導入されたほか、新たな「SyncView」ラッパーなど言語・標準ライブラリの改善が含まれている。</p>
+        <div class="links">
+          <a class="src-link" href="https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>Rust Blog 公式発表</a><a class="src-link" href="https://lwn.net/Articles/1116414/" target="_blank" rel="noopener noreferrer"><span class="src-badge">LWN</span>Rust version 1.101.0 released</a><a class="src-link" href="https://www.phoronix.com/news/Rust-1.101" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>Rust 1.101 リリース</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">Rust書き換え版の高速リンカ「Mold 3.1」、macOSとWindowsに対応</h3>
+        <p class="item-summary">Rustで書き換えられた高速リンカ「Mold 3」の最新バージョン「Mold 3.1」が公開され、新たにmacOSおよびWindows環境でのリンク処理をサポートした。従来のLinux環境に加え、クロスプラットフォームで高速なリンク性能を利用できるようになっている。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.phoronix.com/news/Mold-3.1-Linker" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>Mold 3.1 リリース</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">AMD、CUDAからHIPへの変換ツール「HIPIFY」のLLVMアップストリーム統合を検討</h3>
+        <p class="item-summary">NVIDIA CUDA C++コードをAMD Instinct/Radeon向けのポータブルなHIP C++コードへ変換するツール「HIPIFY」について、AMDのエンジニアが10年以上維持してきた下流のROCm LLVMリポジトリから、本家LLVMへのアップストリーム統合を目指すRFC（提案）を提示した。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.phoronix.com/news/AMD-HIPIFY-Upstream-LLVM-RFC" target="_blank" rel="noopener noreferrer"><span class="src-badge">Phoronix</span>AMD HIPIFY LLVMアップストリームRFC</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">360万行規模のコードでも変更チェックが約0.2秒で完了するオープンソース言語「Blood」</h3>
+        <p class="item-summary">過去のチェック結果を再利用し、コード変更の影響を受ける部分のみを再検証・再テストする仕組みを備えたオープンソースのプログラミング言語「Blood」が公開された。Blood自体の約360万行のコードベースでコンパイラの関数を1行変更した際、チェックが約0.2秒で完了したとしている。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-blood-language/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>高速プログラミング言語「Blood」</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">ブラウザ上でSQLiteデータベースを作成・編集・クレンジングできる「Datasette Edit」公開</h3>
+        <p class="item-summary">サイモン・ウィリソン氏が「Datasette Advent Day 23」として、WebAssemblyとPyodideを活用して完全にブラウザ内で動作するSQLite編集ツール「Datasette Edit（edit.datasette.io）」を公開した。Datasette Liteから発展したもので、ローカルのプライベートなSQLiteファイルを外部送信せずに編集・整形でき、オプションでAI支援探索も利用できる。</p>
+        <div class="links">
+          <a class="src-link" href="https://simonwillison.net/2026/Dec/23/datasette-edit/" target="_blank" rel="noopener noreferrer"><span class="src-badge">Simon Willison</span>Datasette Edit (Day 23)</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">クロスプラットフォーム対応のユーザー空間ブロックデバイス基盤「BUSE」</h3>
+        <p class="item-summary">Linuxのublk、macOSのDiskImages、WindowsのVirtual Disk API、BSDのvnodeディスク、さらにNBDやiSCSIにも対応するクロスプラットフォームのユーザー空間ブロックデバイスフレームワーク「BUSE」がGitHubで公開された。</p>
+        <div class="links">
+          <a class="src-link" href="https://github.com/guilt/buse" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>GitHub: guilt/buse</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">JavaScript不要でフォント自体にシンタックスハイライトを埋め込む「ChromaType」</h3>
+        <p class="item-summary">ポール・アイリッシュ氏らが、OpenTypeのカラー・シェーピング仕様を活用して等幅フォント自体にシンタックスハイライトを焼き込むツール「ChromaType」を公開した。JavaScriptや&lt;span&gt;タグを一切使わずに&lt;pre&gt;・&lt;code&gt;・&lt;textarea&gt;要素のコードを色分け表示でき、CSSの@font-palette-valuesによるテーマ上書きにも対応する。</p>
+        <div class="links">
+          <a class="src-link" href="https://paulirish.github.io/chromatype/" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>ChromaType デモ・解説</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" data-theme="science">
+    <div class="section-head">
+      <h2>科学・医療・モビリティ・その他</h2>
+      <span class="section-count">5</span>
+    </div>
+    <div class="items">
+      <div class="item">
+        <h3 class="item-title">魚類で初めて「感染するがん」を発見――がん細胞が寄生虫のようにナマズ間を移動して増殖</h3>
+        <p class="item-summary">米バーモント大学などの研究チームが、米国バーモント州とカナダ・ケベック州にまたがるメンフレマゴグ湖に生息するブラウンブルヘッド（ナマズの一種）から、がん細胞そのものが個体間を移動して増殖する「伝染性がん」を魚類として初めて発見し、科学誌Natureに発表した。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261225-catfish-transmissible-cancer/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>魚類初の「感染するがん」発見</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">少量の血液から1時間で4つの致死的疾患を90〜99％の精度で診断する新プラットフォーム（ノートルダム大学）</h3>
+        <p class="item-summary">米ノートルダム大学のHsueh-Chia Chang氏らの研究チームが、少量の血液サンプルから大腸がん・膠芽腫・すい臓がん・アルツハイマー病の4疾患を1時間以内にスクリーニング・特定できる診断プラットフォームを開発した。87検体の血漿を用いた盲検試験では90〜99％の診断精度を達成している。</p>
+        <div class="links">
+          <a class="src-link" href="https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>University of Notre Dame 発表</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">MITの研究チーム、義肢を「自分の体の一部」のように感じやすくする筋肉手術の効果を実証</h3>
+        <p class="item-summary">MITメディアラボのヒュー・ハー氏らの研究チームが、切断部位の筋肉を再構築する手術手法により、装着したロボット義肢を自然な身体の一部として知覚する「身体化（embodiment）」の感覚を高められることを新たな研究で示したとSTATが報じた。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.statnews.com/2026/12/23/muscle-surgery-prosthetic-limb-embodiment-hugh-herr-mit-lab/" target="_blank" rel="noopener noreferrer"><span class="src-badge">HN</span>STAT 記事</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">操舵方向を反転させた自転車の練習で「普通の自転車の乗り方」を一時的に忘れさせることに成功</h3>
+        <p class="item-summary">ハンドルを右に切ると車輪が左に曲がる「反転自転車」を習得する訓練を行うことで、一度覚えたら忘れないとされる通常の自転車のバランス制御に干渉が生じ、一時的に普通の自転車に乗れなくなる現象を実証した研究が科学誌Scientific Reportsに発表された。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-people-forget-how-to-ride-bike/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>自転車の乗り方を忘れさせる実験</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3 class="item-title">テスラ、ロボタクシー専用車「Cybercab」を初めて個人顧客へ納車――自宅まで自動運転で到着</h3>
+        <p class="item-summary">テスラが2026年12月23日、ロボタクシー向け専用車両「Cybercab」を初めて個人顧客（米オースティンの不動産業者マット・ホルム氏）へ納車した。車両は購入者の自宅まで自動運転で到着したという。価格は2万9990ドル（諸費用込み約3万2300ドル）で、2カ月目以降は運転に月額299ドルのサブスクリプション契約が必要となり、個人オーナーによる無許可の商用利用は禁止されている。</p>
+        <div class="links">
+          <a class="src-link" href="https://gigazine.net/news/20261224-first-cybercab/" target="_blank" rel="noopener noreferrer"><span class="src-badge">GIGAZINE</span>Cybercab初の個人納車</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </article>
+  </main>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const sections = document.querySelectorAll('.section');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.filter;
+      sections.forEach(sec => {
+        sec.classList.toggle('hidden', target !== 'all' && sec.dataset.theme !== target);
+      });
+    });
+  });
+</script>
+</body>
+</html>
