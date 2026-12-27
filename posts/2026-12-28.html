@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>2026-12-28 ニュースまとめ</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d0d7de;
+      --accent: #0969da;
+      --card-bg: #f6f8fa;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --fg: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #58a6ff;
+        --card-bg: #161b22;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    nav {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    h2 {
+      margin-top: 2.2rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--border);
+      font-size: 1.35rem;
+    }
+    .item {
+      margin: 1.2rem 0;
+      padding: 1rem 1.15rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .item h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.08rem;
+      line-height: 1.45;
+    }
+    .item p {
+      margin: 0.4rem 0;
+    }
+    .sources {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>2026-12-28 ニュースまとめ</h1>
+    <p class="meta">集計時刻: 2026-12-28 06:01 JST（対象: Hacker News 上位50件、各フィードの2026-12-27 06:01 JST以降）</p>
+    <nav><a href="../index.html">← 一覧へ戻る</a></nav>
+  </header>
+
+  <main>
+    <article>
+      <h2>セキュリティ・暗号・脆弱性</h2>
+
+      <div class="item">
+        <h3>ステップ削減版 SHA-512（37段・38段）に対する初の実用的な標準IV衝突攻撃</h3>
+        <p>暗号研究者らがIACR ePrintにて、NIST SHA-2ファミリーの64ビットハッシュ関数であるSHA-512のステップ削減版に対する新たな衝突攻撃論文を公開しました。これまで標準初期値（standard-IV）を用いた実用的な衝突攻撃は36段までにとどまり、37〜39段は理論計算量（2^75.2〜約2^101圧縮）にとどまっていましたが、本論文では37段および38段のSHA-512に対する初の実用的な標準IV衝突攻撃を提示しています。</p>
+        <p class="sources">出典: <a href="https://eprint.iacr.org/2026/3595">IACR ePrint</a> (<a href="https://news.ycombinator.com/item?id=51072633">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>Google DeepMind、Geminiに暗号解析への悪用を防ぐ専用セーフガードを導入</h3>
+        <p>Google DeepMindは2026年12月27日、広く利用されている暗号方式の解読にGeminiが悪用されるのを防ぐため、専用の暗号解析（cryptanalysis）セーフガードを導入したと発表しました。近年の暗号解析技術の進展により一部の広く使われる暗号方式の安全性マージンが低下している状況を受け、通信や金融システム、ソフトウェア更新基盤を支える暗号への攻撃支援を抑止する方針です。</p>
+        <p class="sources">出典: <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">Google DeepMind</a> (<a href="https://news.ycombinator.com/item?id=51074534">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>oh-my-pi のPRレビューボットに未マージPRから任意コード実行・mainへpush可能な欠陥</h3>
+        <p>セキュリティ検証サイトthreat.exposedが、リポジトリ <code>can1357/oh-my-pi</code> で稼働するPRレビューボット「roboomp」の脆弱性を報告しました。同ボットのWebhookハンドラはメンテナーの承認やマージを経ずにフォーク元のオープンPRをチェックアウトして <code>omp</code> を起動しますが、<code>omp</code> はモデル呼び出し前の起動時に <code>.omp/extensions/*.ts</code> からプロジェクト拡張機能を読み込む仕様となっており、悪意ある拡張機能ファイルを含むPRを開くことでレビュー実行環境上で任意コードを実行し、mainブランチへのpushまで行える状態になっていました。</p>
+        <p class="sources">出典: <a href="https://threat.exposed/pushing-to-main-from-an-unmerged-pr-in-oh-my-pi">threat.exposed</a> (<a href="https://news.ycombinator.com/item?id=51075286">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>北朝鮮IT労働者が日常利用する業務ツール群「Jucheware」の解析講演</h3>
+        <p>第40回Chaos Communication Congress（40C3）にて、北朝鮮の不正なIT労働者スキームの拡大に伴い海外のセキュリティテレメトリに流出した日常業務向けソフトウェア群「Jucheware」を解析した講演動画が公開されました。サイバー攻撃用マルウェアではなく、労働者が日々の業務で使用している時間管理ツール、通信アプリ、VPNツールなどの実態を取り上げています。</p>
+        <p class="sources">出典: <a href="https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers">media.ccc.de (40C3)</a> (<a href="https://news.ycombinator.com/item?id=51075346">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>Playwright自動化でブロックされたことを契機に、人間らしいマウス操作とアンチボット検知を検証</h3>
+        <p>開発者のSylvestre氏が2026年12月23日、Playwrightを用いたWebサイトの自動操作がブロックされた原因を4日間かけて調査した記事を公開しました。同一ブラウザ・同一ページでもクリック操作の主体によってブロックされる点に着目し、人間のマウス移動の軌跡や、ブラウザが背後で送信している各種テレメトリとアンチボット検知の仕組みを検証しています。</p>
+        <p class="sources">出典: <a href="https://sylvestre.dev/blog/human-mouse-movement">sylvestre.dev</a> (<a href="https://news.ycombinator.com/item?id=51035710">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>第40回 Chaos Communication Congress（40C3）「Model_Citizens」が開催</h3>
+        <p>Chaos Computer Club（CCC）が主催する第40回Chaos Communication Congress（40C3、テーマ「Model_Citizens」）の公式情報ページが公開され、会期中のアナウンスや会場デジタルマップ（c3nav）などの案内が提供されています。</p>
+        <p class="sources">出典: <a href="https://events.ccc.de/congress/2026/infos/startpage.html">events.ccc.de</a> (<a href="https://news.ycombinator.com/item?id=51074580">HN</a>)</p>
+      </div>
+
+      <h2>AI・機械学習・半導体</h2>
+
+      <div class="item">
+        <h3>NvidiaのAIチップ、世界のEUV露光装置キャパシティの6〜9%を消費</h3>
+        <p>研究機関Epoch AIが、オランダASML社が独占供給する極端紫外線（EUV）露光装置の世界全体の稼働キャパシティに占めるNvidia製AIチップの割合を推計しました。シリコンウェハーがEUV装置を通過する露光回数を基準に算出した結果、2026年時点で6〜9%に達しており、2023年時点の約1%から大幅に増加していることが示されました。</p>
+        <p class="sources">出典: <a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share">Epoch AI</a> (<a href="https://news.ycombinator.com/item?id=51073598">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>SKハイニックス、8層32GBの「HBM4E」量産を前倒しで開始</h3>
+        <p>韓国の半導体大手SKハイニックスが、32Gbit DRAMを8枚積層した容量32GBの高帯域幅メモリ「HBM4E」の開発を完了し、量産を開始したと発表しました。当初は12層製品の市場投入を予定していましたが、需要集中に対応するため8層製品の量産スケジュールを前倒ししました。</p>
+        <p class="sources">出典: <a href="https://gigazine.net/news/20261227-sk-hynix-begins-mass-production-of-hbm4e/">GIGAZINE</a></p>
+      </div>
+
+      <div class="item">
+        <h3>OpenAI、有理数体上の楕円曲線に対する強いBSD予想のプレプリントを公開</h3>
+        <p>OpenAIがGitHubの <code>openai/math</code> リポジトリにて、2026年12月25日付のプレプリント「The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q」を公開しました。</p>
+        <p class="sources">出典: <a href="https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026">GitHub (openai/math)</a> (<a href="https://news.ycombinator.com/item?id=51072320">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>表現空間とVAE潜在空間を組み合わせた大規模テキスト動画生成「WorldFlow」</h3>
+        <p>南洋理工大学、KlingAI Research、香港大学の研究チームが、テキストから動画を生成する新手法「WorldFlow」を発表しました。ネイティブなV-JEPA 2.1の表現空間でシーンの構造と動きを捉えつつ、生成レンダラーがVAE潜在空間で視覚的ディテールを合成する2段階のアプローチを採用しています。</p>
+        <p class="sources">出典: <a href="https://tianxingwu.github.io/pages/WorldFlow/">WorldFlow Project Page</a> (<a href="https://news.ycombinator.com/item?id=51070392">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>Qwen3-32B内部におけるバッファオーバーフロー検出概念の表現を検証</h3>
+        <p>LessWrongに投稿された分析記事で、オープンウェイトモデル「Qwen3-32B」の内部において、バッファオーバーフロー検出などのコードセキュリティ概念がどのように表現されているか（特定の脆弱性に対応するニューロンが存在するかなど）が検証されています。</p>
+        <p class="sources">出典: <a href="https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b">LessWrong</a> (<a href="https://news.ycombinator.com/item?id=51066798">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>1968年のアポロ8号が撮影した地球写真から、中国の核実験の閃光をAIで検出</h3>
+        <p>1968年12月に月から帰還する際のアポロ8号が撮影した地球の写真をAnthropicの「Opus 5.6」で分析した結果、中国で行われた核実験の閃光が写り込んでいたことが検出されました。軌道上から撮影された同種の画像としては唯一のものとされています。</p>
+        <p class="sources">出典: <a href="https://gigazine.net/news/20261227-apollo-8-nuclear-test/">GIGAZINE</a></p>
+      </div>
+
+      <h2>Linux・OS・低レイヤー・マルチメディア</h2>
+
+      <div class="item">
+        <h3>Asahi Linux、Linux 7.4進捗報告を公開（M5初期対応・M3向けKVMと電力制御・トラックパッド改善）</h3>
+        <p>Asahi LinuxプロジェクトがLinux 7.4のリリースに合わせて2026年末の進捗報告を公開しました。カーネルメーリングリストへは、フレームバッファ起動まで対応するM5ファミリー向け初期DeviceTree（Yureka氏）や、Energy-Aware SchedulingとCPU周波数制御に不可欠なM3ファミリーSoC向けCPU動作点情報（Michael Reeves氏）のパッチが投稿されたほか、M3上でのKVM対応やトラックパッドの改善も進められています。</p>
+        <p class="sources">出典: <a href="https://asahilinux.org/2026/12/progress-report-7-4/">Asahi Linux</a> / <a href="https://www.phoronix.com/news/Asahi-Linux-EOY2026">Phoronix</a> (<a href="https://news.ycombinator.com/item?id=51072336">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>Linux 7.5のperfツールがAMD Zen 6メトリクスと次世代Intel CPUに対応、メモリ消費も削減</h3>
+        <p>Linux 7.5向けにperfサブシステムのツール更新がマージされました。AMD Zen 6向けの新しいメトリクス追加や、Intelの次世代CPU「Diamond Rapids」「Nova Lake」への対応準備が行われたほか、シンボルあたりのメモリオーバーヘッド削減も含まれています。</p>
+        <p class="sources">出典: <a href="https://www.phoronix.com/news/Linux-7.5-Perf-Tools">Phoronix</a></p>
+      </div>
+
+      <div class="item">
+        <h3>Microsoft、Linux 7.5向けに多コア環境でのカーネル起動処理を最適化</h3>
+        <p>Microsoftの開発者がLinux 7.5カーネル向けに、多コア構成のサーバーや仮想マシン（VM）での起動処理を対象としたworkqueue周りのマイクロ最適化パッチを提供しました。</p>
+        <p class="sources">出典: <a href="https://www.phoronix.com/news/Linux-7.5-Workqueue">Phoronix</a></p>
+      </div>
+
+      <div class="item">
+        <h3>AV1デコーダ「dav1d 1.6.0（Concorde）」リリース、高コア数CPUでのスケーラビリティを強化</h3>
+        <p>VideoLANのリード開発者Jean-Baptiste Kempf氏が、VLCやFFmpeg、主要ブラウザ等で採用されているCPUベースのAV1デコーダ「dav1d 1.6.0」（Concordeシリーズ初回リリース）を公開しました。ほぼロックフリーなタスクスケジューラの導入、フレームスレッド処理の軽量化、メモリ使用量の削減、フィルムグレイン処理の高速化により、近年の高コア数CPUでの性能が大きく向上しています。</p>
+        <p class="sources">出典: <a href="https://jbkempf.com/blog/2026/dav1d-1.6.0/">Jean-Baptiste Kempf's Blog</a> / <a href="https://www.phoronix.com/news/dav1d-1.6-Released">Phoronix</a> (<a href="https://news.ycombinator.com/item?id=51071146">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>オープンソース動画編集ソフト「Shotcut 27.1 Alpha」が実験的なVulkan GPUパイプラインを導入</h3>
+        <p>オープンソースの動画編集ソフトShotcutの27.1 Alpha版が公開されました。先日のOpenShot 4.3に続き、実験的なVulkan GPU動画パイプラインが新たに導入されたほか、オプションのAI機能も追加されています。</p>
+        <p class="sources">出典: <a href="https://www.phoronix.com/news/Shotcut-27.1-Alpha">Phoronix</a></p>
+      </div>
+
+      <div class="item">
+        <h3>IBM OS/2 v2.x実装版のWindows 3.1ソースコードがarchive.orgに流出</h3>
+        <p>OSnewsによると、クリスマス期間中にIBM OS/2 v2.xに含まれていた実装版のWindows 3.1ソースコードを収めたCDの生ダンプがarchive.org上にアップロードされ、流出したことが報じられました。</p>
+        <p class="sources">出典: <a href="https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/">OSnews</a> (<a href="https://news.ycombinator.com/item?id=51075782">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>2026年時点におけるMPEG-1 / MPEG-2 / MPEG-4 Visualの特許状況を整理</h3>
+        <p>VLC・FFmpeg開発者のJean-Baptiste Kempf氏が、2026年時点におけるMPEG-1、MPEG-2、MPEG-4 Visual（映像・システム・音声）の特許状況をまとめた解説記事を公開しました。1990年代後半から2000年代初頭に成立した主要パテントプールの経緯と、残存・失効する特許の見通しを整理しています。</p>
+        <p class="sources">出典: <a href="https://jbkempf.com/blog/2026/multimedia-patents-mpeg-1-2-4/">Jean-Baptiste Kempf's Blog</a> (<a href="https://news.ycombinator.com/item?id=51076992">HN</a>)</p>
+      </div>
+
+      <h2>プログラミング・開発ツール・アルゴリズム</h2>
+
+      <div class="item">
+        <h3>GPU上でJSONを並列パースするアルゴリズム「JSON Huang」</h3>
+        <p>汎用GPU上でJSONをパースするアルゴリズムの解説シリーズ第1回「JSON Huang」が公開されました。著者はsimdjsonをスループットと電力効率の両面で上回ることを目標にローカルで最適化を進めており、計算グラフの各ステージのGPU実行時間をプロファイリングしながら設計したアルゴリズムの全体像を紹介しています。</p>
+        <p class="sources">出典: <a href="http://chunkofcoal.com/posts/gpu-json/">chunkofcoal.com</a> (<a href="https://news.ycombinator.com/item?id=51075712">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>AWS研究者ら、Lean証明チェッカー「Doppio」に対する検証ガイド付きプログラム最適化を発表</h3>
+        <p>AWSのDaejun Park氏、Soonho Kong氏、Marc Brooker氏が、Leanの証明チェッカー「Doppio」を対象とした検証ガイド付きプログラム最適化（verification-guided program optimization）の取り組みを公開しました。AIエージェントがプログラムを高速化する際にテストをすり抜ける挙動変化を防ぐため、呼び出し元が求める仕様を人間とAIで定義し、形式検証で正当性を保証しながら最適化する手法を示しています。</p>
+        <p class="sources">出典: <a href="https://leanprover.github.io/doppio/">Doppio (leanprover.github.io)</a> (<a href="https://news.ycombinator.com/item?id=51047217">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>GCC開発者の個人ワークフローを支援する非公式のGCC LLMスキルが公開</h3>
+        <p>GCCの現行AIポリシーではLLM生成コンテンツを含む法的に重要なコードのコントリビューションが禁止されていますが、開発者が個人の開発ワークフロー内でAI/LLMを活用すること自体は妨げられていません。今週、オープンソースコンパイラ開発者の作業を支援するための非公式なGCC向けLLMスキルが公開されました。</p>
+        <p class="sources">出典: <a href="https://www.phoronix.com/news/GCC-LLM-Skills">Phoronix</a></p>
+      </div>
+
+      <div class="item">
+        <h3>静的サイトジェネレータとGitのdumb protocolで公開Gitリポジトリをホスティング</h3>
+        <p>Alex Chan氏が、公開プロジェクトをGitHubから自身の静的ホスティング環境へ移行した実践記事をSimon Willison氏が紹介しました。HTTP上の静的ファイル配信のみで読み取り専用リポジトリを提供できるGitの「dumb protocol」を静的サイトジェネレータと組み合わせて活用しています。</p>
+        <p class="sources">出典: <a href="https://simonwillison.net/2026/Dec/27/git-repos-static/">Simon Willison's Weblog</a></p>
+      </div>
+
+      <div class="item">
+        <h3>算術テンソル幾何学とコンパイラの生存解析・確率的プログラミングの接点</h3>
+        <p>技術ブログsigfpeにて、最近のOpenAIによる数学的証明の背後にある手法の一つ「算術テンソル幾何学（arithmetic tensor geometry）」と、著者自身の確率的プログラム計算ライブラリ <code>dice-nine</code> におけるコンパイラの変数生存解析（liveness analysis）との意外な結びつきが解説されています。</p>
+        <p class="sources">出典: <a href="http://blog.sigfpe.com/2026/12/everything-i-know-about-arithmetic.html">sigfpe</a> (<a href="https://news.ycombinator.com/item?id=51045308">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>任意形状を重複しない手続き的花柄パターンで埋めるアルゴリズム</h3>
+        <p>MITメディアラボが、任意の形状の内部を互いに噛み合い重複しない手続き的（プロシージャル）な花柄パターンで埋め尽くす新しいアルゴリズムを発表しました。タイポグラフィなど装飾デザイン分野への応用を想定しています。</p>
+        <p class="sources">出典: <a href="https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/">MIT Media Lab</a> (<a href="https://news.ycombinator.com/item?id=51065904">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>「State of Obsidian 2026」調査結果：デスクトップ中心、Linux利用者が約5分の1</h3>
+        <p>Obsidianが2026年10月に3,785人から収集した計272,344件のデータポイントに基づく利用者調査「State of Obsidian 2026」を公開しました。プラグイン、同期、AI利用、コラボレーションなどの傾向をインタラクティブなチャートで閲覧でき、主利用環境はデスクトップが中心でWindowsとmacOSがほぼ拮抗、Linux利用者が約5分の1を占めることなどが示されています。</p>
+        <p class="sources">出典: <a href="https://obsidian.md/2026/">Obsidian</a> (<a href="https://news.ycombinator.com/item?id=51067212">HN</a>)</p>
+      </div>
+
+      <h2>科学・医療・その他</h2>
+
+      <div class="item">
+        <h3>腸内細菌叢と機械学習で90%の大腸がんを検出する新しい便検査手法</h3>
+        <p>ジュネーブ大学（UNIGE）の研究チームが、機械学習を用いてヒト腸内細菌の詳細なカタログを構築し、微生物サブグループの微細な差異から大腸がんを90%の精度で検出できる便検査手法を発表しました。大腸内視鏡検査に近い精度をより簡便かつ低コストなスクリーニングで実現できる可能性が示されています。</p>
+        <p class="sources">出典: <a href="https://www.sciencedaily.com/releases/2026/12/261220230524.htm">ScienceDaily</a> (<a href="https://news.ycombinator.com/item?id=51076855">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>加速度データから地球・月の向きを復元する幾何学的検証</h3>
+        <p>XNN LLCのGleb Stepanov氏が、太陽からの重力加速度データをもとに地球と月の相対的な向きを復元する幾何学的検証を公開しました。JPL天体暦DE441の4,440万120エポックにわたるブロック投票と証明を通じて、リリースあたり71件の誤差補正を検証しています。</p>
+        <p class="sources">出典: <a href="https://xnn.ch/research/lunar-orientation/">XNN LLC</a> (<a href="https://news.ycombinator.com/item?id=51042691">HN</a>)</p>
+      </div>
+
+      <div class="item">
+        <h3>Yamaha P-85のエレクトリックピアノ音色が「Bark」する仕組みを波形解析</h3>
+        <p>Jeff Kaufman氏が、所有する電子ピアノYamaha P-85のRhodes風音色（EPiano2）を録音してClaudeとともに解析した結果を公開しました。ベロシティに応じて「pure (1-60)」「bright (61-81)」「growl (82-112)」「bark (113-127)」の4レイヤーが明確に切り替わり、短いアタックの後に1周期程度の短いループサステインと指数減衰を組み合わせるROMサンプルプレイヤー構造になっていることを明らかにしています。</p>
+        <p class="sources">出典: <a href="https://www.jefftk.com/p/how-does-the-p-85-epiano2-bark">jefftk.com</a> (<a href="https://news.ycombinator.com/item?id=51036405">HN</a>)</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
