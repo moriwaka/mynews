@@ -15,7 +15,10 @@ from pathlib import Path
 
 JST = timezone(timedelta(hours=9))
 DEFAULT_STATE = Path("/home/moriwaka/.orca/bots/bot/memory/news-state.md")
-DEFAULT_OUT = Path("/tmp/mynews_fetched.json")
+CACHE_DIR = Path("/home/moriwaka/.orca/bots/bot/.cache")
+DEFAULT_OUT = CACHE_DIR / "mynews_fetched.json"
+DEFAULT_URLS_FILE = CACHE_DIR / "mynews_urls.txt"
+DEFAULT_PRIMARY_OUT = CACHE_DIR / "mynews_primary.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36"
 
 RSS_FEEDS = {
@@ -251,12 +254,13 @@ def main() -> None:
     parser.add_argument("--urls-file", help="Path to a text file with one URL per line to fetch primary sources")
     args = parser.parse_args()
 
-    urls_file = Path(args.urls_file) if args.urls_file else Path("/tmp/mynews_urls.txt")
+    urls_file = Path(args.urls_file) if args.urls_file else DEFAULT_URLS_FILE
     if args.urls_file or (not args.since and not args.no_excerpts and urls_file.is_file()):
         urls = [line.strip() for line in urls_file.read_text(encoding="utf-8").splitlines() if line.strip() and not line.strip().startswith("#")]
         with ThreadPoolExecutor(max_workers=10) as ex:
             pages = list(ex.map(fetch_url_detail, urls))
-        out_path = Path(args.out or "/tmp/mynews_primary.json")
+        out_path = Path(args.out or str(DEFAULT_PRIMARY_OUT))
+        out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps({"fetched_at": datetime.now(JST).isoformat(), "pages": pages}, ensure_ascii=False, indent=2), encoding="utf-8")
         if not args.urls_file and urls_file.is_file():
             urls_file.unlink()
@@ -281,6 +285,7 @@ def main() -> None:
         result["feeds"][name] = fetch_atom(name, url, cutoff)
 
     out_path = Path(args.out or str(DEFAULT_OUT))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     counts = {k: len(v) for k, v in result["feeds"].items()}
     print(f"Saved {out_path} | HN: {len(result['hn'])} | Feeds: {counts}")
