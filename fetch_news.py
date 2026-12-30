@@ -183,12 +183,84 @@ def fetch_atom(name: str, url: str, cutoff: datetime) -> list[dict]:
     return out
 
 
+def fetch_url_detail(url: str) -> dict:
+    """Fetch a page for primary-source verification: title, published date, text, and outbound links."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            final_url = r.geturl()
+            raw = r.read(250000).decode("utf-8", errors="ignore")
+        m_title = re.search(r"<title[^>]*>(.*?)</title>", raw, re.S | re.I)
+        title = strip_tags(m_title.group(1)) if m_title else ""
+        m_pub = re.search(
+            r'(?:article:published_time|datePublished|publish_date|pubdate)["\'][^>]*content=["\']([^"\']+)["\']',
+            raw,
+            re.I,
+        )
+        if not m_pub:
+            m_pub = re.search(r'"datePublished"\s*:\s*"([^"]+)"', raw, re.I)
+        if not m_pub:
+            m_pub = re.search(r'<time[^>]+datetime=["\']([^"\']+)["\']', raw, re.I)
+        published = m_pub.group(1).strip() if m_pub else ""
+
+        m_desc = re.search(
+            r'<meta[^>]+(?:name=["\']description["\']|property=["\']og:description["\'])[^>]+content=["\']([^"\']+)["\']',
+            raw,
+            re.I,
+        )
+        meta = html.unescape(m_desc.group(1)).strip()[:300] if m_desc else ""
+
+        body = re.sub(r"<(script|style|nav|header|footer|aside)[^>]*>.*?</\1>", " ", raw, flags=re.S | re.I)
+        # Extract outbound http(s) links from main/article/body
+        links = []
+        seen = set()
+        for href in re.findall(r'href=["\'](https?://[^"\'#\s]+)["\']', body, re.I):
+            if href not in seen and not any(
+                skip in href.lower()
+                for skip in ("twitter.com/intent", "facebook.com/sharer", "fonts.googleapis", "doubleclick", ".css", ".png", ".jpg", ".svg", ".ico")
+            ):
+                seen.add(href)
+                links.append(href)
+            if len(links) >= 15:
+                break
+
+        paras = [
+            re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", p))).strip()
+            for p in re.findall(r"<(?:p|li|h[1-3])[^>]*>(.*?)</(?:p|li|h[1-3])>", body, flags=re.S | re.I)
+        ]
+        paras = [p for p in paras if len(p) > 25]
+        text = "\n".join(paras)[:4000]
+        return {
+            "url": url,
+            "final_url": final_url,
+            "title": title,
+            "published": published,
+            "meta": meta,
+            "text": text,
+            "links": links,
+        }
+    except Exception as e:
+        return {"url": url, "error": str(e)}
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Fetch daily news sources.")
+    parser = argparse.ArgumentParser(description="Fetch daily news sources or primary-source URLs.")
     parser.add_argument("--since", help="ISO8601 cutoff timestamp (default: read from news-state.md)")
-    parser.add_argument("--out", default=str(DEFAULT_OUT), help="Output JSON path")
+    parser.add_argument("--out", help="Output JSON path")
     parser.add_argument("--no-excerpts", action="store_true", help="Skip fetching HN article excerpts")
+    parser.add_argument("--urls-file", help="Path to a text file with one URL per line to fetch primary sources")
     args = parser.parse_args()
+
+    if args.urls_file:
+        urls_path = Path(args.urls_file)
+        urls = [line.strip() for line in urls_path.read_text(encoding="utf-8").splitlines() if line.strip() and not line.strip().startswith("#")]
+        with ThreadPoolExecutor(max_workers=10) as ex:
+            pages = list(ex.map(fetch_url_detail, urls))
+        out_path = Path(args.out or "/tmp/mynews_primary.json")
+        out_path.write_text(json.dumps({"fetched_at": datetime.now(JST).isoformat(), "pages": pages}, ensure_ascii=False, indent=2), encoding="utf-8")
+        ok = sum(1 for p in pages if "error" not in p)
+        print(f"Saved {out_path} | Fetched {ok}/{len(pages)} primary source pages")
+        return
 
     now = datetime.now(JST)
     cutoff = parse_dt(args.since) if args.since else read_last_run(DEFAULT_STATE)
@@ -206,7 +278,7 @@ def main() -> None:
     for name, url in ATOM_FEEDS.items():
         result["feeds"][name] = fetch_atom(name, url, cutoff)
 
-    out_path = Path(args.out)
+    out_path = Path(args.out or str(DEFAULT_OUT))
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     counts = {k: len(v) for k, v in result["feeds"].items()}
     print(f"Saved {out_path} | HN: {len(result['hn'])} | Feeds: {counts}")
