@@ -251,13 +251,15 @@ def main() -> None:
     parser.add_argument("--urls-file", help="Path to a text file with one URL per line to fetch primary sources")
     args = parser.parse_args()
 
-    if args.urls_file:
-        urls_path = Path(args.urls_file)
-        urls = [line.strip() for line in urls_path.read_text(encoding="utf-8").splitlines() if line.strip() and not line.strip().startswith("#")]
+    urls_file = Path(args.urls_file) if args.urls_file else Path("/tmp/mynews_urls.txt")
+    if args.urls_file or (not args.since and not args.no_excerpts and urls_file.is_file()):
+        urls = [line.strip() for line in urls_file.read_text(encoding="utf-8").splitlines() if line.strip() and not line.strip().startswith("#")]
         with ThreadPoolExecutor(max_workers=10) as ex:
             pages = list(ex.map(fetch_url_detail, urls))
         out_path = Path(args.out or "/tmp/mynews_primary.json")
         out_path.write_text(json.dumps({"fetched_at": datetime.now(JST).isoformat(), "pages": pages}, ensure_ascii=False, indent=2), encoding="utf-8")
+        if not args.urls_file and urls_file.is_file():
+            urls_file.unlink()
         ok = sum(1 for p in pages if "error" not in p)
         print(f"Saved {out_path} | Fetched {ok}/{len(pages)} primary source pages")
         return

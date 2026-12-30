@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>技術ニュースまとめ 2026-12-31</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --fg: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #1d4ed8;
+      --card: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --fg: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #374151;
+        --accent: #60a5fa;
+        --card: #1f2937;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.75;
+      color: var(--fg);
+      background: var(--bg);
+      margin: 0;
+      padding: 1.5rem 1rem 4rem;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin: 0 0 0.4rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 1.1rem;
+    }
+    .item h3 {
+      font-size: 1.08rem;
+      margin: 0 0 0.55rem;
+      line-height: 1.45;
+    }
+    .item p {
+      margin: 0 0 0.65rem;
+    }
+    .links {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <header>
+        <h1>技術ニュースまとめ 2026-12-31</h1>
+        <p class="meta">対象期間: 2026-12-30 06:02 〜 2026-12-31 06:01 JST（11件）</p>
+      </header>
+
+      <section>
+        <h2>セキュリティ・プライバシー</h2>
+
+        <div class="item">
+          <h3>年末年始に予防措置やインシデント復旧でオンラインサービスを停止・制限した18カ国140組織の一覧</h3>
+          <p>Adrian Krebs 氏が 2026年12月30日（21:56 CET 更新）に公開したリストによると、2026年12月から2027年1月にかけて、サイバーインシデントからの復旧や予防措置としてオンラインサービスを停止または利用制限している組織が18カ国で140件確認されている。サイト上ではフランス国民議会や Springer Nature、スイスの決済・小売サービスなど各組織のメタデータとスクリーンショットが閲覧可能で、追加報告は GitHub リポジトリで広く受け付けている。</p>
+          <p class="links">出典: <a href="https://www.adriankrebs.ch/blog/holiday-shutdowns/">A list of websites that are closed for the holidays</a>（2026-12-30） / <a href="https://github.com/AdrianKrebs/holiday-shutdowns">GitHub</a> / <a href="https://news.ycombinator.com/item?id=51117176">HN</a></p>
+        </div>
+
+        <div class="item">
+          <h3>40C3講演：ターミナルエミュレータのエスケープシーケンス応答によるフィンガープリンティングと情報漏洩</h3>
+          <p>第40回 Chaos Communication Congress（40C3）の講演「Fingerprinting the Terminally Online: Lies, Damned Lies, and TERM=xterm-256color」で、講演者 inspect 氏が現代のターミナルエミュレータにおけるエスケープシーケンス応答（answerback）経由の情報漏洩リスクを検証した。多くの端末が互換性のため <code>TERM=xterm-256color</code> を名乗る一方で、細工された数キロバイトのエスケープシーケンスを受け取ると、バージョン・画面サイズ・フォント・ユーザー名・導入済みソフトウェアなどの固有情報を返す挙動があることをカスタム SSH サーバーによる実験で示した。複数のエミュレータにバグ報告と修正が行われたが、多くは仕様通りとして残っており、SSH アプリの普及に伴う脅威モデルの未整備が指摘されている。</p>
+          <p class="links">出典: <a href="https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color">media.ccc.de（40C3講演動画）</a> / <a href="https://news.ycombinator.com/item?id=51118740">HN</a></p>
+        </div>
+
+        <div class="item">
+          <h3>Withings、GrapheneOS など代替 Android OS からのアプリ利用制限を撤回</h3>
+          <p>健康機器メーカーの Withings は、Android アプリのセキュリティ強化アップデート（v26.50）によって Google Play ストア非経由の環境や GrapheneOS などの代替 Android OS でアプリが利用できなくなっていた問題について、方針を撤回すると公式サポートフォーラムで発表した。顧客のデバイス利用を妨げる意図はなかったとし、2027年1月4日（月）に段階的配信を予定しているバージョン 27.01 で従来のアクセスを復旧するとしている。</p>
+          <p class="links">出典: <a href="https://support.withings.com/hc/en-us/community/posts/54581480694033">Withings Support 公式発表</a> / <a href="https://news.ycombinator.com/item?id=51121469">HN</a></p>
+        </div>
+      </section>
+
+      <section>
+        <h2>OS・Linux・デスクトップ環境</h2>
+
+        <div class="item">
+          <h3>Linux 7.5、dentry 参照カウントを atomic_long_t へ刷新し最大 4.2 倍のスケーラビリティ向上</h3>
+          <p>Linus Torvalds 氏は 2026年12月29日、Christian Brauner 氏による VFS の dentry 参照カウント刷新パッチを Linux 7.5 にマージした。従来の <code>lockref</code> 実装では 32 ビット参照カウントのオーバーフローリスクと、<code>d_lock</code> 保持時に全スレッドがロック取得を強いられるスケーリング上のボトルネックがあった。今回の変更では <code>d_time</code> を廃止して構造体サイズを 192 バイトに維持したまま、<code>file_ref</code> と同様の <code>atomic_long_t</code> ベースの参照カウントへ移行した。AMD EPYC 9754（256 CPU）、Intel Xeon 6975P-C（192 CPU）、Graviton4（192 CPU）での計測では、同一ファイル・ディレクトリに対する並列処理で <code>stat()</code> が 1.7〜3.2 倍、<code>open(O_PATH)/close()</code> が 1.5〜4.1 倍、<code>stress-ng chdir</code> が 1.7〜4.2 倍高速化されている。</p>
+          <p class="links">出典: <a href="https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+/cbfa59f47d1c78920e9e69779740a65080491d96">Linux Git コミット cbfa59f4</a>（2026-12-29） / <a href="https://www.phoronix.com/news/Linux-7.5-Dentry-Refcounts">Phoronix</a></p>
+        </div>
+
+        <div class="item">
+          <h3>独立系ブラウザ「Ladybird」が Windows 向けネイティブアルファ版（v2026.53.0）を公開</h3>
+          <p>Ladybird プロジェクトの Andreas Kling 氏は 2026年12月30日、macOS・Linux に続き Windows 向けネイティブアルファビルドの提供をバージョン 2026.53.0 から開始したと発表した（前回 2026-12-26 の v2026.52.0 時点では未提供だった Windows 対応が今回初めて追加された）。x64 環境向けで、macOS・Linux と同一の独自エンジンを用い、Direct3D による描画、GPU 動画デコード、Web コンテンツのサンドボックス実行、Windows のスペルチェックやメディア制御との統合、自動更新機能を備える。アルファ段階のためセキュリティ保証はなく、クラッシュ報告やサイト不具合報告を通じたフィードバックを募っている。</p>
+          <p class="links">出典: <a href="https://ladybird.org/posts/windows-alpha/">Ladybird 公式ブログ</a>（2026-12-30） / <a href="https://news.ycombinator.com/item?id=51120999">HN</a></p>
+        </div>
+
+        <div class="item">
+          <h3>Wayland コンポジタ「Niri v26.12」リリース：キーリリースバインドや汎用修飾キートリガーを追加</h3>
+          <p>スクロール型タイリング Wayland コンポジタ「Niri」のバージョン 26.12 がリリースされた。主な新機能として、キーを離した瞬間に発火する「リリースバインド（<code>release {}</code>）」と、<code>Ctrl</code>・<code>Shift</code>・<code>Alt</code>・<code>Super</code> などの修飾キー自体をトリガーにできる汎用修飾キートリガーが追加され、GNOME のように Super キー単押しでオーバービューを開いたり、<code>Alt+Shift</code> の押下順に依存せずキーボードレイアウトを切り替えたりできるようになった。また、最小サポート Rust バージョンが 1.88 に引き上げられ、<code>libdisplay-info 0.4</code> 対応、<code>niri-session</code> の bash 依存解消、<code>oo7-portal</code> の優先シークレットポータル設定、リポジトリからの git-lfs 廃止も実施された。</p>
+          <p class="links">出典: <a href="https://github.com/niri-wm/niri/releases/tag/v26.12">GitHub Release v26.12</a> / <a href="https://www.phoronix.com/news/Niri-26.12-Released">Phoronix</a></p>
+        </div>
+
+        <div class="item">
+          <h3>GNU Hurd 2026年Q3進捗報告：3種の init システム対応、RISC-V 実機起動、AI パッチ方針を公表</h3>
+          <p>GNU Hurd プロジェクトは 2026年第3四半期（Q3）のステータス報告を公開した。Gentoo 開発者の取り組みにより、Hurd は Debian の sysvinit、Guix の GNU Shepherd、Gentoo の OpenRC という3種類の init システムで動作するようになった。また、GNU Mach が QEMU 上の riscv64 に加えて StarFive JH7110 SoC 搭載の riscv64 実機でも起動に成功したほか、動的にパーティションを扱う <code>partfs</code> トランスレータの完成や <code>overlayfs</code> トランスレータの RFC パッチ提出も報告された。さらに、メーリングリストへ AI 生成パッチが届き始めたことに触れ、公式ポリシーは未策定ながら大規模な AI 生成コードはマージしない一方、SMP などのデバッグに AI を活用する開発者がいる現状を明らかにした。</p>
+          <p class="links">出典: <a href="https://www.gnu.org/software/hurd/news/2026-q3.html">GNU Hurd Q3 2026 Status Report</a> / <a href="https://www.phoronix.com/news/GNU-Hurd-Q3-2026">Phoronix</a></p>
+        </div>
+      </section>
+
+      <section>
+        <h2>コンパイラ・形式検証・数学</h2>
+
+        <div class="item">
+          <h3>高速かつ形式検証済みの WebAssembly コンパイラ「Unute」の論文が公開（arXiv:2612.42643）</h3>
+          <p>Shun Kashiwa 氏ら6名の研究チームは 2026年12月26日、Rocq（旧 Coq）で実装・形式検証された初の高速 WebAssembly 1.0 コンパイラ「Unute」の論文を arXiv に公開した。AI エージェントに仕様と証明の両方を任せた初期の試みでは、10万行の機械検証済み証明と全テスト合格を得たものの仕様自体に微妙な誤りがあったため、WasmCert-Coq と CompCert の信頼できる意味論を基盤とし、約2,400行の仕様と約4,000行のコンパイラ本体を人間が記述した上で、約5万行の証明を AI エージェントで生成（約20時間）する手法を採った。SPEC 2006 の評価実験では、CompCert バックエンドを用いつつ Clang ビルドの本番 wasm2c と同等の速度を達成し、vWasm の2倍以上高速だったと報告している。</p>
+          <p class="links">出典: <a href="https://arxiv.org/abs/2612.42643">arXiv:2612.42643</a>（2026-12-26） / <a href="https://arxiv.org/html/2612.42643v1">HTML版</a> / <a href="https://news.ycombinator.com/item?id=51115843">HN</a></p>
+        </div>
+
+        <div class="item">
+          <h3>constantterm/gln 内の2つの独立したリーマン予想の合成証明を抽出した解説モノグラフ・構造監査が公開</h3>
+          <p>2026年12月に公開された匿名の大規模 Lean 4 リポジトリ <code>constantterm/gln</code>（約1,816万行・12万9,496ファイル）について、MASS RESEARCH がその内部に含まれるリーマン予想の2つの互いに素な合成証明を抽出し、人間が読める形式の解説モノグラフと構造監査を公開した（前回 2026-12-30 のリポジトリ公開報告からの続報）。Proof A（548ファイル・8万6,548行）は全数体のデデキント・リーマン予想を、Proof B（649ファイル・8万9,110行、Proof A と共有ファイルなし）は Mathlib 標準の <code>_root_.RiemannHypothesis</code> およびヘッケ L 関数のリーマン予想をそれぞれ扱う。両証明とも <code>sorry</code>・カスタム公理・カーネル回避はなく、MIT の Andrew V. Sutherland 氏による独立した自動検証トラッカーでも標準の3公理のみでカーネル検査を通過したと報告されており、3万7,779行のカスタム定義 <code>Challenge.lean</code> を経由せず標準 Mathlib 定義へ直接接続している点が整理されている。</p>
+          <p class="links">出典: <a href="https://massr.net/maths/two-synthetic-rh/">Two Synthetic Proofs of the Riemann Hypothesis (MASS RESEARCH)</a> / <a href="https://math.mit.edu/~drew/gln/">MIT 検証トラッカー</a> / <a href="https://news.ycombinator.com/item?id=51123175">HN</a></p>
+        </div>
+      </section>
+
+      <section>
+        <h2>AI・宇宙通信</h2>
+
+        <div class="item">
+          <h3>LLM の仕組みをバイグラムモデルからトランスフォーマーまでインタラクティブに解説する視覚ガイド「How LLMs work」</h3>
+          <p>Jonathan Huang 氏は 2026年12月29日、大規模言語モデル（LLM）が次トークン予測によって文章を生成する仕組みを直感的に学べるインタラクティブ視覚ガイド「How LLMs work」を公開した。「The capital of France is」に続く単語を予測する例を起点に、単純なバイグラム言語モデルの確率表と自己回帰生成、文脈長を増やすと表のサイズが指数関数的に増大し未知の組み合わせに対処できなくなる限界、そしてトランスフォーマーベースの LLM がどのように確率分布を出力するかまでを、ブラウザ上で実行できるデモとともに段階的に解説している。</p>
+          <p class="links">出典: <a href="https://www.jonathanlhuang.com/llms/">How LLMs work · Jonathan Huang</a>（2026-12-29） / <a href="https://news.ycombinator.com/item?id=51120884">HN</a></p>
+        </div>
+
+        <div class="item">
+          <h3>SpaceX、605基の衛星で月と地球を結ぶ通信・測位ネットワーク「Lunarlink」計画を米 FCC に申請</h3>
+          <p>SpaceX は Starlink の技術を基盤に地球と月を結ぶ通信ネットワーク「Lunarlink」を開発していると明らかにし、米連邦通信委員会（FCC）へ認可を申請した（申請番号 <code>SAT-LOA-20261228-00510</code>）。申請計画によると、月面全域および月周回空間（シスルナ空間）での高速通信中継用に605基の衛星を配置する予定で、衛星の耐用年数は5年とし定期的に交換する。通信バックボーンに加えて、GPS と同様の測位・ナビゲーションシステムや時間同期信号の提供も予定されている一方、打ち上げスケジュールや予想コスト、資金調達方法は提出書類に記載されていない。</p>
+          <p class="links">出典: <a href="https://fccprod.servicenowservices.com/icfs?id=ibfs_application_summary&amp;number=SAT-LOA-20261228-00510">FCC ICFS 申請 SAT-LOA-20261228-00510</a> / <a href="https://gigazine.net/news/20261230-spacex-lunarlink/">GIGAZINE</a>（2026-12-30）</p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
