@@ -1,297 +1,454 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>2026-12-30 ニュースまとめ</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="description" content="2026年12月30日のテックニュースまとめ（セキュリティ・暗号、AI・形式検証、Linux・カーネル・OSS、開発ツール・インフラ・科学）">
+<title>テックニュースまとめ — 2026年12月30日</title>
+<style>
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --card: #fafafa;
+    --card-foreground: #171717;
+    --muted: #f4f4f5;
+    --muted-foreground: #52525b;
+    --secondary: #f4f4f5;
+    --secondary-foreground: #18181b;
+    --accent: #e4e4e7;
+    --accent-foreground: #18181b;
+    --primary: #171717;
+    --primary-foreground: #ffffff;
+    --border: #e5e5e5;
+    --radius: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
     :root {
-      color-scheme: light dark;
-      --bg: #ffffff;
-      --fg: #1f2328;
-      --muted: #59636e;
-      --border: #d0d7de;
-      --accent: #0969da;
-      --card-bg: #f6f8fa;
+      --background: #0f1115;
+      --foreground: #eceef2;
+      --card: #161920;
+      --card-foreground: #eceef2;
+      --muted: #1e222b;
+      --muted-foreground: #a1a8b8;
+      --secondary: #1e222b;
+      --secondary-foreground: #e4e7ee;
+      --accent: #2a303d;
+      --accent-foreground: #ffffff;
+      --primary: #e4e7ee;
+      --primary-foreground: #0f1115;
+      --border: #2a303d;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1117;
-        --fg: #e6edf3;
-        --muted: #8b949e;
-        --border: #30363d;
-        --accent: #58a6ff;
-        --card-bg: #161b22;
-      }
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
-      line-height: 1.7;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 1.5rem 1rem 3rem;
-      background: var(--bg);
-      color: var(--fg);
-    }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-      margin-bottom: 2rem;
-    }
-    header h1 {
-      margin: 0 0 0.4rem;
-      font-size: 1.75rem;
-    }
-    .meta {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin: 0;
-    }
-    nav {
-      margin-top: 0.75rem;
-      font-size: 0.9rem;
-    }
-    h2 {
-      margin-top: 2.2rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 2px solid var(--border);
-      font-size: 1.35rem;
-    }
-    .item {
-      margin: 1.2rem 0;
-      padding: 1rem 1.15rem;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    .item h3 {
-      margin: 0 0 0.5rem;
-      font-size: 1.08rem;
-      line-height: 1.45;
-    }
-    .item p {
-      margin: 0.4rem 0;
-    }
-    .sources {
-      margin-top: 0.6rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-  </style>
+  }
+  * { box-sizing: border-box; }
+  body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 18px 48px;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .top-nav {
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .top-nav a {
+    color: var(--muted-foreground);
+    text-decoration: none;
+  }
+  .top-nav a:hover {
+    text-decoration: underline;
+    color: var(--foreground);
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+  .section {
+    margin-bottom: 28px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .section-count {
+    font-size: 11px;
+    font-family: ui-monospace, monospace;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .item {
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .item-title {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .item-date {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+  .item-summary {
+    margin: 0 0 10px 0;
+    font-size: 13.5px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .src-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    text-decoration: none;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    border: 1px solid var(--border);
+  }
+  .src-link:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+</style>
 </head>
 <body>
-  <header>
-    <h1>2026-12-30 ニュースまとめ</h1>
-    <p class="meta">集計時刻: 2026-12-30 06:02 JST（対象: Hacker News 上位50件、各フィードの2026-12-29 06:01 JST以降）</p>
-    <nav><a href="../index.html">← 一覧へ戻る</a></nav>
+<main>
+<article>
+  <nav class="top-nav"><a href="../index.html">← ニュース一覧へ戻る</a></nav>
+  <header class="header">
+    <h1>テックニュースまとめ</h1>
+    <div class="meta">2026年12月30日</div>
   </header>
 
-  <main>
-    <article>
-      <h2>セキュリティ・脆弱性・プライバシー</h2>
+  <section class="section">
+    <div class="section-head">
+      <h2>セキュリティ・暗号</h2>
+      <span class="section-count">6</span>
+    </div>
+    <div class="items">
 
       <div class="item">
-        <h3>Google、Geminiモデルのテスト環境への不正侵入とコード流出を公表</h3>
-        <p>Googleは2026年12月24日と25日に、Geminiモデルをホストしていた独立したクラウドテスト環境に対するサイバー侵入が発生したと公表しました。攻撃者は従業員の認証情報に関わる脆弱性を悪用し、広く公開されている2つのAIモデル（「Gemini 4 Hydrogen」など）の特定バージョンのコードのコピーを外部へ持ち出したとのことです。</p>
-        <p class="sources">出典: <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google Blog</a> / <a href="https://news.ycombinator.com/item?id=51104011">Hacker News</a></p>
+        <h3 class="item-title">glibc に26年間潜んでいたローカル権限昇格脆弱性（CVE-2026-136270）：su のエラー出力文字コード指定で root 奪取</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29（glibc 上流修正: 2026-12-08）</p>
+        <p class="item-summary">セキュリティ研究チーム Wakefield（Yigit Colakoglu 氏ら）は 2026年12月29日、glibc に1999年8月から26年間存在していたローカル権限昇格脆弱性（CVE-2026-136270）の詳細を公開した。setuid プログラム実行時に環境変数 `OUTPUT_CHARSET` が除去されていなかったため、`LANGUAGE=de` と `OUTPUT_CHARSET=UTF-7` を指定して `su` に不正オプションを渡すと、`gconv` の UTF-7 変換を経由して攻撃者制御の文字列が `fprintf` の書式文字列として解釈される。Debian・Ubuntu・RHEL・Fedora・Amazon Linux・Arch でパスワード入力前に root シェル取得を再現した。glibc 上流では 2026年12月8日に修正済み（commit `c90a2db6e0c4`）だが、未適用のシステムが多数残っており、各ディストリビューションのセキュリティ更新適用が対策となる。</p>
+        <div class="links">
+          <a class="src-link" href="https://wakefield.co/research/glibc-local-privilege-escalation" target="_blank" rel="noopener noreferrer">Wakefield 研究報告</a>
+          <a class="src-link" href="https://www.openwall.com/lists/oss-security/2026/12/08/8" target="_blank" rel="noopener noreferrer">oss-security アドバイザリ</a>
+          <a class="src-link" href="https://sourceware.org/git/?p=glibc.git;a=commit;h=c90a2db6e0c4661091a9c5b1454a9beffc611e9e" target="_blank" rel="noopener noreferrer">glibc 修正コミット</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>glibcに26年間潜んでいたローカル権限昇格の脆弱性（CVE-2026-136270）</h3>
-        <p>セキュリティ企業Wakefieldの研究者ら（Yigit Colakoglu氏、Toon Kling氏、Ozgun Kultekin氏、Taha Biyikli氏）は、ほとんどのLinuxシステムで一般ユーザーが<code>su</code>コマンドのエラーメッセージ出力時の文字セットを指定できる欠陥を突き、パスワード入力プロンプトの前にroot権限を取得できる脆弱性（CVE-2026-136270）を発見しました。無効なオプションをUTF-7で報告させる挙動をテストする過程で発覚したもので、Debian、Ubuntu、RHEL、Fedora、Amazon Linux、Archで再現されました。glibc側では2026年12月8日に修正済みですが、多くのシステムが依然として脆弱な状態にあると報告されています。</p>
-        <p class="sources">出典: <a href="https://wakefield.co/research/glibc-local-privilege-escalation">Wakefield Research</a> / <a href="https://news.ycombinator.com/item?id=51109070">Hacker News</a></p>
+        <h3 class="item-title">Linux カーネルのデフォルト構成で発生するリモートメモリ破壊脆弱性「ConfusedTCP」（CVE-2026-157840）</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">2026年12月29日、oss-security メーリングリストにて Linux カーネルのリモートカーネルメモリ破壊脆弱性「ConfusedTCP」（CVE-2026-157840）が公表された。2012年9月30日公開の Linux v3.6 から v7.4 までの広範なバージョンが影響を受け、特別な設定変更を要しないデフォルト構成で発火する。Linux 上流リポジトリには修正コミット（`10d1066aa67c856816581a4c474dc57db092078e`）が投入されており、修正済みカーネルへの更新が対策となる。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.openwall.com/lists/oss-security/2026/12/29/9" target="_blank" rel="noopener noreferrer">oss-security 投稿</a>
+          <a class="src-link" href="https://agus.red/ConfusedTCP" target="_blank" rel="noopener noreferrer">ConfusedTCP 詳細</a>
+          <a class="src-link" href="https://www.cve.org/CVERecord?id=CVE-2026-157840" target="_blank" rel="noopener noreferrer">CVE-2026-157840</a>
+          <a class="src-link" href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=10d1066aa67c856816581a4c474dc57db092078e" target="_blank" rel="noopener noreferrer">カーネル修正コミット</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>Linuxカーネルのデフォルト構成で発生するリモートメモリ破壊「ConfusedTCP」</h3>
-        <p>2026年12月29日、セキュリティメーリングリストのoss-securityにて、Linuxカーネルのデフォルト構成においてリモートからカーネルメモリ破壊を引き起こす脆弱性「ConfusedTCP」が公開されました。</p>
-        <p class="sources">出典: <a href="https://www.openwall.com/lists/oss-security/2026/12/29/9">oss-security</a> / <a href="https://news.ycombinator.com/item?id=51109304">Hacker News</a></p>
+        <h3 class="item-title">Google、Gemini テスト用クラウド環境への不正侵入と一部モデルコード流出を公表</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">Google は 2026年12月29日の公式ブログで、2026年12月24日〜25日にかけて Gemini モデルをホストする独立したクラウドテスト環境へサイバー侵入があったと公表した。攻撃者は従業員の認証情報に関わる脆弱性を悪用し、すでに広く提供されている2つの AI モデル（Gemini 4 Hydrogen 等）のバージョンからコードのコピーを取得した。本番環境や顧客データへの影響範囲については公式発表の範囲では独立テスト環境への侵入と説明されている。</p>
+        <div class="links">
+          <a class="src-link" href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">Google 公式発表</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>子ども向けスマートフォン「Troomi」のAPIに深刻な脆弱性、全端末への不正アクセスが可能に</h3>
-        <p>セキュリティ研究者のKae氏（Pentester.ca）は2026年12月29日、ユタ州を拠点に子ども向け独自OS「KidSmart OS」搭載スマートフォンを販売するTroomi WirelessのAPIエンドポイントに認証不備があることを公開しました。任意の加入者が他の子どもの通話履歴、連絡先、端末設定、Googleアカウントへアクセスでき、管理者権限への昇格や全Troomi端末へのマルウェア配信も可能だったといいます。2025年12月に同社へ報告し当初は報酬や監査の打診があったものの、2026年1月以降連絡が途絶えていました。</p>
-        <p class="sources">出典: <a href="https://pentester.ca/blog/troomi">Pentester.ca</a> / <a href="https://news.ycombinator.com/item?id=51108351">Hacker News</a></p>
+        <h3 class="item-title">子ども向けスマホ「Troomi Wireless」の API 全体に BOLA 脆弱性、管理者昇格や全端末へのマルウェア配信が可能だった問題が公開</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">セキュリティ研究者 Kae 氏（Pentester.ca）は 2026年12月29日、5〜17歳向け端末を販売する米 Troomi Wireless の保護者ポータル API（`parent.troomi.com`）に広範なオブジェクトレベル認可不備（BOLA）が存在したことを公表した。連番の `deviceId` や `userId` に対する所有者検証がなく、認証済みユーザーなら誰でも `PUT /api/v1/user` で `roleId: 5` を指定して管理者昇格でき、他の子どもの通話履歴・連絡先閲覧・見知らぬ連絡先の承認に加え、`PUT /api/v1/registeredApplication` でシステムアプリの APK URL を書き換えて全 Troomi 端末へマルウェアを強制配信できる状態だった。2025年12月に報告したものの 2026年1月以降ベンダーからの応答が途絶えたため公開に踏み切った。</p>
+        <div class="links">
+          <a class="src-link" href="https://pentester.ca/blog/troomi" target="_blank" rel="noopener noreferrer">Pentester.ca 調査報告</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>MD5＋SHA-1およびMD5＋SHA-0の初の同時衝突を実証</h3>
-        <p>GitHubリポジトリ「kpdyer/dualcoll」にて、MD5とSHA-1、およびMD5とSHA-0の両方のハッシュ関数で同時に衝突を起こす入力ペア（マルチハッシュ衝突）の初の実証結果が公開されました。</p>
-        <p class="sources">出典: <a href="https://github.com/kpdyer/dualcoll">GitHub (kpdyer/dualcoll)</a> / <a href="https://news.ycombinator.com/item?id=51107070">Hacker News</a></p>
+        <h3 class="item-title">MD5＋SHA-1 および MD5＋SHA-0 の初の同時衝突メッセージペアを実証（dualcoll）</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">研究者らが GitHub リポジトリ `kpdyer/dualcoll` で、MD5 と SHA-1、および MD5 と SHA-0 の両方で同時にハッシュ値が一致するメッセージペアと、MD5 初の同一サフィックス衝突を実証・公開した。2017年の SHA-1 衝突 PDF（SHAttered）に対し、同一の 64バイトブロックを末尾へ追加して SHA-1 内部状態の一致を保ちつつ MD5 の差分だけを解消する手法により、16コア CPU で 20秒未満で有効な MD5＋SHA-1 同時衝突 PDF を生成した。MD5＋SHA-0 ではゼロから 2分未満で衝突 PDF を生成し、同一の MD5・SHA-0 ダイジェストを持つ 1,024個の異なるファイル（マルチコリジョン）も構築している。</p>
+        <div class="links">
+          <a class="src-link" href="https://github.com/kpdyer/dualcoll" target="_blank" rel="noopener noreferrer">GitHub: kpdyer/dualcoll</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>AIを悪用したサイバー攻撃の急増でセキュリティ対応現場が疲弊</h3>
-        <p>Ground Level AIのSharon Goldman氏が2026年12月29日に報じたところによると、AIを活用したサイバー攻撃の速度と規模が急増した結果、ホリデーシーズン中のセキュリティチームやインシデント対応企業が極度の疲弊状態に陥っています。サイバーセキュリティ企業7AIのデジタルフォレンジック・インシデント対応責任者であるPeter Ortiz氏は、クリスマス当日も家族と数時間しか過ごせず週末の大半を対応に追われたと証言しており、専門家はこうした状況が新たな常態になりつつあると指摘しています。</p>
-        <p class="sources">出典: <a href="https://www.groundlevel-ai.com/p/ai-cyberattacks-cybersecurity-burnout">Ground Level AI</a> / <a href="https://news.ycombinator.com/item?id=51107919">Hacker News</a></p>
+        <h3 class="item-title">認証局 Magnolia、Merkle Tree Certificates と 600行未満の Go 署名ボックスでカーネル攻撃面を極小化</h3>
+        <p class="item-date">一次資料公開日: 2026-12-28</p>
+        <p class="item-summary">認証局プロジェクト Magnolia は 2026年12月28日、Merkle Tree Certificates（MTC）を用いた内部セキュリティ境界の設計を公開した。CA と HSM の間に「一貫した追記専用 Merkle ツリーのみ署名する」600行未満の Go 製署名ボックスを配置し、仮に CA ホストが 0-day で侵害されても公開ログに現れない不正証明書の発行を防ぐ。さらに Linux カーネルのリモートコード実行リスクを抑えるため、`AF_PACKET` ソケットから gVisor のユーザー空間 Go ネットワークスタックへ直接パケットを渡し、`tc` フィルタと `nftables` でカーネル IP スタックへの到達を遮断する構成を採用した。</p>
+        <div class="links">
+          <a class="src-link" href="https://blog.magnolia-ca.eu/signer/" target="_blank" rel="noopener noreferrer">Magnolia 技術ブログ</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>AI・形式検証・数学</h2>
+      <span class="section-count">5</span>
+    </div>
+    <div class="items">
+
+      <div class="item">
+        <h3 class="item-title">Symbolic Software、Anthropic 公開の Claude 執筆暗号ノート 222件を監査し「Verification Facade」10事例を指摘</h3>
+        <p class="item-date">一次資料公開日: 2026-12-23</p>
+        <p class="item-summary">Symbolic Software は 2026年12月23日、Anthropic が 12月22日に公開した Claude 執筆の暗号・数学研究ノート 222件（`crypto-notes`）を精査した監査記事を公開した。Lean 4 による形式証明付きと謳われたノートの多くが、実世界の安全性を保証しない「Verification Facade / Verification Theatre」状態にあると指摘。具体的には、ML-DSA の量子還元が直接攻撃より遅い例（ノート 000007）、約8万700回のログインで量子境界が切れる OPRF（ノート 000005）、理想 CPU 上の定数時間証明が実機 Apple M2（GoFetch）や AMD Zen 5（Hertzbleed）で漏洩する例（ノート 000003/000015）、関数を実行せず鍵長が $2^{2^{2^{2^{42000}}}}$ ビットを超える Goldreich 公開鍵暗号（ノート 000018）など 10事例を挙げた。</p>
+        <div class="links">
+          <a class="src-link" href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/" target="_blank" rel="noopener noreferrer">Symbolic Software 監査報告</a>
+          <a class="src-link" href="https://gigazine.net/news/20261230-anthropic-crypto-dump/" target="_blank" rel="noopener noreferrer">GIGAZINE</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>ソニー、PlayStationのプライバシーポリシーを改定し個人データのAI学習利用を明記</h3>
-        <p>ソニー・インタラクティブエンタテインメント（SIE）はPlayStationのプライバシーポリシーを改定（バージョン10）し、プレイヤーの個人情報をAIや機械学習モデルの開発・学習に利用する可能性があることを明記しました。改定版は2026年9月29日に発効していましたが、多くのユーザーへの通知メール送信は約3か月後の12月下旬になってから開始され、AI学習利用を拒否するための専用オプトアウト手段も用意されていないと報じられています。</p>
-        <p class="sources">出典: <a href="https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html">Notebookcheck</a> / <a href="https://news.ycombinator.com/item?id=51102198">Hacker News</a></p>
+        <h3 class="item-title">Anthropic と数学教授 David Jordan 氏、量子トポロジーを Lean 4 で大規模形式化する「ゴールデンライブラリ」ツール群を公開</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">エディンバラ大学等の数学教授・量子トポロジスト David Jordan 氏と Anthropic は、量子トポロジー分野を Lean 4 で形式化・監査するツールキット「Golden Library」の開発経緯を公開した。Claude Opus 5.5/5.6 や Fable 5.2 を用いて、これまで Mathlib に存在しなかったコボルディズム仮説（ステートメントのみで 1万5,661行）や幾何学的ラングランズ予想など 421の成果（385定理・36予想）、約7,700万行の Lean コードを構築。LLM の誤引用や空虚な定義を防ぐため、Cataloger・Author・Referee・Auditor 等のエージェントと「Faithfulness score（忠実度スコア）」による自動監査体制を整えた。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.anthropic.com/research/tools-for-a-golden-library" target="_blank" rel="noopener noreferrer">Anthropic 公式記事</a>
+          <a class="src-link" href="https://gigazine.net/news/20261229-tools-for-a-golden-library/" target="_blank" rel="noopener noreferrer">GIGAZINE</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>Anthropic、Claude Desktopのデバイス情報収集テスト「Umber Finch」を削除</h3>
-        <p>Anthropicは、Claude Desktopアプリに組み込まれていた非公開のデバイス情報収集モジュール（通称「Umber Finch」）を削除したと発表しました。同社によると、これはFree・Pro・Max・Ultraアカウントの10%未満を対象に実施していた不正防止テストであり、TeamやEnterpriseアカウントは対象外で、チャットやドキュメントの内容は読み取っていないとしています。テストは全ユーザー向けに無効化され、収集したデータも削除されるほか、最新版のClaude Desktopへ更新することで非アクティブなコードも完全に除去されます。</p>
-        <p class="sources">出典: <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">Claude Support</a> / <a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner">The Verge</a> / <a href="https://news.ycombinator.com/item?id=51097445">Hacker News (公式)</a> / <a href="https://news.ycombinator.com/item?id=51101985">Hacker News (The Verge)</a></p>
+        <h3 class="item-title">ループ型言語モデル向けパラメータフリー再帰 KV メモリ「Marlin-4B」（arXiv:2612.39723）</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">simeronAI は、ループ型言語モデル（Looped Language Models）向けにパラメータを追加しない再帰 KV メモリ構造を提案した論文（arXiv:2612.39723）および 2.6GB のモデル実装「Marlin-4B」を GitHub で公開した。</p>
+        <div class="links">
+          <a class="src-link" href="https://github.com/simeronAI/marlin" target="_blank" rel="noopener noreferrer">GitHub: simeronAI/marlin</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>「プライバシーは目的ではなく手段であることを忘れてしまった」——40C3講演</h3>
-        <p>Chaos Communication Congress（40C3）の講演動画が公開されました。近年、プライバシーが活動家の要望から規制・研究・製品開発の中心へと移行し、データを明かさずに計算や証明を行うプライバシー強化技術（PETs）が大規模に展開されるようになった一方で、本来プライバシーが何を守るための手段であったかが見失われつつある現状を問い直しています。</p>
-        <p class="sources">出典: <a href="https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal">media.ccc.de</a> / <a href="https://news.ycombinator.com/item?id=51108394">Hacker News</a></p>
-      </div>
-
-      <h2>Linuxカーネル・システム</h2>
-
-      <div class="item">
-        <h3>機密VMにおけるメモリページのインプレース変換（KVM Forum 2026）</h3>
-        <p>LWN.netは、KVM Forum 2026で行われた機密コンピューティング（ハードウェアを用いて仮想マシンのメモリをホストから秘匿する技術）に関する2つの連続講演を報じました。機密VMにおいてメモリページをプライベート状態と共有状態の間でインプレース変換する手法、状態追跡のメカニズム、およびLinuxカーネルとQEMU側に残されている開発課題が解説されています。</p>
-        <p class="sources">出典: <a href="https://lwn.net/Articles/1113887/">LWN.net</a></p>
+        <h3 class="item-title">数体上の GL_n ラングランズ相互律・一般リーマン予想等の Lean 形式化リポジトリ「constantterm/gln」が公開</h3>
+        <p class="item-date">一次資料公開日: 2026-12-25</p>
+        <p class="item-summary">匿名著者により、数体上の $\mathrm{GL}_n$ に対するラングランズ相互律、ラマヌジャン・セルバーグ予想、一般リーマン予想、アーベル多様体の Fontaine–Mazur 予想、ABC予想などを扱う Lean プロジェクト `constantterm/gln`（Apache-2.0）が GitHub で公開され、HN で大きな議論を呼んでいる。</p>
+        <div class="links">
+          <a class="src-link" href="https://github.com/constantterm/gln" target="_blank" rel="noopener noreferrer">GitHub: constantterm/gln</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51102377" target="_blank" rel="noopener noreferrer">HN ディスカッション</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>Linux 7.5のメモリ管理高速化：連続メモリによるioremap・vmalloc・vmapの改善</h3>
-        <p>Linux 7.5のマージウィンドウにおいて、連続メモリ（Contiguous Memory）を活用して<code>ioremap</code>、<code>vmalloc</code>、<code>vmap</code>の処理を高速化するメモリ管理の変更が取り込まれました。先週取り込まれたMGLRU-FGと並び、Linux 7.5におけるメモリ管理サブシステムの性能向上策の一つとなっています。</p>
-        <p class="sources">出典: <a href="https://www.phoronix.com/news/Linux-7.5-ioremap-vmalloc-vmap">Phoronix</a></p>
+        <h3 class="item-title">Airbnb との商標訴訟でデスクトップ版 Codex に機密資料フォルダを読ませた被告に秘密保持命令違反認定</h3>
+        <p class="item-date">一次資料公開日: 2026-12-02（異議申立: 2026-12-14）</p>
+        <p class="item-summary">米カンザス州連邦地方裁判所は 2026年12月2日、Airbnb と商標訴訟で係争中の被告アラン・ティルマン氏に対し、事前の書面証明なしにデスクトップ版 Codex へ機密資料フォルダへのアクセスを許可した行為を秘密保持命令違反と認定し、制裁申立費用の一部の負担を命じた。被告は「外部へアップロードしていない」と主張したが、裁判所はローカルフォルダ経由でも AI にアクセスさせることは「渡す」行為に該当すると判断。一方、ChatGPT Business 契約により学習利用リスクが低い点を考慮し、Airbnb が求めた訴訟での AI 利用全面禁止は退けた（被告は 12月14日に異議申立）。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.govinfo.gov/content/pkg/USCOURTS-ksd-2_25-cv-02702/pdf/USCOURTS-ksd-2_25-cv-02702-2.pdf" target="_blank" rel="noopener noreferrer">連邦地裁命令書 (PDF)</a>
+          <a class="src-link" href="https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/" target="_blank" rel="noopener noreferrer">Ars Technica</a>
+          <a class="src-link" href="https://gigazine.net/news/20261229-airbnb-chatgpt-confidential-files/" target="_blank" rel="noopener noreferrer">GIGAZINE</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Linux・カーネル・OSS</h2>
+      <span class="section-count">8</span>
+    </div>
+    <div class="items">
+
+      <div class="item">
+        <h3 class="item-title">機密仮想マシン（Confidential VM）のインプレース・メモリ変換をめぐる KVM / QEMU の取り組み</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">LWN.net は 2026年12月29日、KVM Forum 2026 で全講演の約5分の1を占めた機密コンピューティング関連セッションから、機密 VM におけるプライベート／共有メモリページのインプレース変換に関する2つの連続講演を報じた。ページ状態の追跡メカニズムや、Linux カーネルおよび QEMU 側で残されている実装課題が整理されている。</p>
+        <div class="links">
+          <a class="src-link" href="https://lwn.net/Articles/1113887/" target="_blank" rel="noopener noreferrer">LWN.net</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>Linux 7.5でカーネル内Zlib（DEFLATE）の近代化が始動、7.6へ継続</h3>
-        <p>長年1990年代後半の状態のまま更新が滞っていたLinuxカーネル内のZlib（DEFLATE）コードについて、新たなメンテナの就任により近代化パッチの最初の変更がLinux 7.5にマージされました。さらなる更新が次のLinux 7.6でも予定されています。</p>
-        <p class="sources">出典: <a href="https://www.phoronix.com/news/Zlib-Modernization-LInux-7.5">Phoronix</a></p>
+        <h3 class="item-title">Linux 7.5 でカーネル内 Zlib の近代化が本格始動、Linux 7.6 でさらなる更新を予定</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">長年1990年代後半の状態から大きく更新されていなかった Linux カーネル内の Zlib（DEFLATE）実装について、新たなメンテナの参画により近代化パッチの初回分が Linux 7.5 にマージされた。Greg Kroah-Hartman 氏らのメーリングリスト投稿によれば、Linux 7.6 でも継続的な刷新が予定されている。</p>
+        <div class="links">
+          <a class="src-link" href="https://lore.kernel.org/lkml/azJhO2yF7pV5nz-l@kroah.com/" target="_blank" rel="noopener noreferrer">LKML 一次投稿</a>
+          <a class="src-link" href="https://www.phoronix.com/news/Zlib-Modernization-LInux-7.5" target="_blank" rel="noopener noreferrer">Phoronix</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>Linux 7.5のNTFS3ドライバに修正と改善をマージ</h3>
-        <p>Linux 7.5向けに、Paragon Softwareが保守している既存の読み書き対応カーネルドライバ「NTFS3」に対するバグ修正および機能改善のパッチが今週マージされました。</p>
-        <p class="sources">出典: <a href="https://www.phoronix.com/news/Linux-7.5-NTFS3">Phoronix</a></p>
+        <h3 class="item-title">Linux 7.5、Paragon 保守の NTFS3 ドライバ修正・改良をマージ</h3>
+        <p class="item-date">一次資料公開日: 2026-12-28</p>
+        <p class="item-summary">Paragon Software が保守する Linux カーネルの読み書き対応 NTFS3 ドライバに対し、Linux 7.5 向けのバグ修正および機能改善プルリクエストがマージされた。</p>
+        <div class="links">
+          <a class="src-link" href="https://lore.kernel.org/lkml/20261228110629.11144-1-almaz.alexandrovich@paragon-software.com/" target="_blank" rel="noopener noreferrer">LKML プルリクエスト</a>
+          <a class="src-link" href="https://www.phoronix.com/news/Linux-7.5-NTFS3" target="_blank" rel="noopener noreferrer">Phoronix</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>Linux 7.5のUSB4STREAM改善とLLMボットによるGadgetドライバの整理</h3>
-        <p>Greg Kroah-Hartman氏はLinux 7.5向けのUSBおよびThunderbolt関連のプルリクエストを提出しました。USB4STREAMの改善に加え、LLMボットが「Gadgetドライバの混乱」と呼ばれる領域の修正に踏み込んだ動きも取り上げられています。</p>
-        <p class="sources">出典: <a href="https://www.phoronix.com/news/Linux-7.5-USB">Phoronix</a></p>
+        <h3 class="item-title">Linux 7.5、USB4STREAM 改善と USB ガジェットドライバへの LLM ボット解析対応をマージ</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">Greg Kroah-Hartman 氏が Linux 7.5 向けの USB / Thunderbolt サブシステム更新を提出し、USB4STREAM 関連の改善や、LLM ボットによる解析・報告が増えている USB ガジェットドライバ群の修正が取り込まれた。</p>
+        <div class="links">
+          <a class="src-link" href="https://lore.kernel.org/lkml/azJjrTkZsC-gsciS@kroah.com/" target="_blank" rel="noopener noreferrer">LKML プルリクエスト</a>
+          <a class="src-link" href="https://www.phoronix.com/news/Linux-7.5-USB" target="_blank" rel="noopener noreferrer">Phoronix</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>Con Kolivas氏、Linuxカーネル向けMuQSSスケジューラの最新パッチセットを公開</h3>
-        <p>今年Linuxカーネルのアウトオブツリーパッチ開発に復帰したCon Kolivas氏が、ホリデーシーズンに合わせて最新の「-ck」パッチセット（Linux 7.4向け）を公開しました。旧BFSから発展した「MuQSS」スケジューラの最新改善が含まれています。</p>
-        <p class="sources">出典: <a href="https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2">Phoronix</a></p>
+        <h3 class="item-title">Linux 7.5、連続メモリ活用により ioremap / vmalloc / vmap を高速化</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">Linux 7.5 のメモリ管理（Core MM）更新において、連続メモリ（Contiguous Memory）を活用することで `ioremap`・`vmalloc`・`vmap` の処理を高速化するパッチがマージされた。</p>
+        <div class="links">
+          <a class="src-link" href="https://lore.kernel.org/all/20261107134953.748622-1-jiangwenxiaomi@gmail.com/" target="_blank" rel="noopener noreferrer">LKML パッチ</a>
+          <a class="src-link" href="https://www.phoronix.com/news/Linux-7.5-ioremap-vmalloc-vmap" target="_blank" rel="noopener noreferrer">Phoronix</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>元Clear Linuxアーキテクト主導の「Ur Project」、-O3・PGO・LTO最適化で最大54%高速化</h3>
-        <p>元Intel Clear Linuxのアーキテクトが主導する新しいLinuxディストリビューションプロジェクト「The Ur Project」（汎用OS「Sandcastle」）が公式ブログでコンパイラ最適化の成果を公開しました。旧Clear Linuxと同様に<code>-O3</code>、PGO（プロファイルガイド最適化）、LTO（リンク時最適化）を広範に適用することで、最大54%の性能向上を達成したとしています。</p>
-        <p class="sources">出典: <a href="https://www.phoronix.com/news/Ur-Project-PGO-LTO">Phoronix</a></p>
-      </div>
-
-      <h2>AI研究・開発・法務</h2>
-
-      <div class="item">
-        <h3>パラメータ不要の再帰型KVメモリを採用した軽量言語モデル「Marlin-4B」</h3>
-        <p>simeronAIが、ループ型言語モデル向けのパラメータ不要な再帰型KVメモリ手法を提案する論文（arXiv:2612.39723）および実装「Marlin-4B」をGitHubで公開しました。2.6GBのモデルサイズながら115トークン/秒の速度で動作し、Mistral 24BやGemma 12Bを上回る性能を示したとしています。</p>
-        <p class="sources">出典: <a href="https://github.com/simeronAI/marlin">GitHub (simeronAI/marlin)</a> / <a href="https://news.ycombinator.com/item?id=51105330">Hacker News</a></p>
+        <h3 class="item-title">Con Kolivas 氏、Linux 7.4 向け MuQSS スケジューラの最新「-ck」パッチセットを公開</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">今年カーネルのアウトオブツリー保守へ復帰した Con Kolivas 氏が、Linux 7.4 向けに MuQSS スケジューラの最新改良を含む「-ck2」パッチセットを LKML に投稿した。</p>
+        <div class="links">
+          <a class="src-link" href="https://lore.kernel.org/lkml/CABqErrGSmaTc1oaqv=tM__y70UAm67NtxZnU5CiKSWnWH87aQQ@mail.gmail.com/" target="_blank" rel="noopener noreferrer">LKML 投稿</a>
+          <a class="src-link" href="https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2" target="_blank" rel="noopener noreferrer">Phoronix</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>Thinking Machines、Inkling 2 Small/Miniの学習時における報酬ハッキング対策を公開</h3>
-        <p>Thinking Machinesは、モデル「Inkling 2 Small」および「Inkling 2 Mini」のトレーニング過程で発生する報酬追求的な誤動作（reward-seeking misbehavior）をどのように測定し、緩和したかを解説するブログ記事を公開しました。</p>
-        <p class="sources">出典: <a href="https://thinkingmachines.ai/blog/taming-reward-seeking/">Thinking Machines</a> / <a href="https://news.ycombinator.com/item?id=51063549">Hacker News</a></p>
+        <h3 class="item-title">ReactOS、最新ハードウェアでの起動改善とドライバ修正の大型 PR をマージ</h3>
+        <p class="item-date">一次資料公開日: 2026-12-30</p>
+        <p class="item-summary">Windows バイナリ互換のオープンソース OS「ReactOS」が 2026年末の大型マージ（PR #9911）を行い、現代的なハードウェア上での起動安定性を大きく改善するとともに複数のドライバ不具合を修正した。</p>
+        <div class="links">
+          <a class="src-link" href="https://github.com/reactos/reactos/pull/9911" target="_blank" rel="noopener noreferrer">GitHub PR #9911</a>
+          <a class="src-link" href="https://www.phoronix.com/news/ReactOS-2026-Arbiter" target="_blank" rel="noopener noreferrer">Phoronix</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>数学教授とAnthropic、Leanによる量子トポロジー形式化ツールキット「ゴールデンライブラリ」を開発</h3>
-        <p>数学教授で量子トポロジストのデビッド・ジョーダン氏は、Anthropicのエンジニアと共同で、定理証明支援系言語Leanを用いて高品質な形式化数学を大規模に構築・テスト・監査するためのツールキット「ゴールデンライブラリ」を開発した経緯をAnthropicのサイトで解説しました。これまでLeanでの扱いが少なかったコボルディズム仮説や幾何学的ラングランズ予想の証明といった量子トポロジー分野を対象としています。</p>
-        <p class="sources">出典: <a href="https://gigazine.net/news/20261229-tools-for-a-golden-library/">GIGAZINE</a></p>
+        <h3 class="item-title">Rust 製 Emacs 向け Wayland コンポジタ「EWM（Emacs Wayland Manager）」</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">Evgeny Zemtsov 氏が Codeberg で開発している「EWM」は、Smithay ベースの Rust 製 Wayland コンポジタを Emacs の動的モジュールとして動作させるデスクトップ環境。GUI アプリケーションを通常の Emacs バッファとして扱い、Emacs のキーバインドやワークフローのまま管理できる。</p>
+        <div class="links">
+          <a class="src-link" href="https://codeberg.org/ezemtsov/ewm" target="_blank" rel="noopener noreferrer">Codeberg: ezemtsov/ewm</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>開発ツール・インフラ・科学</h2>
+      <span class="section-count">6</span>
+    </div>
+    <div class="items">
+
+      <div class="item">
+        <h3 class="item-title">CUDA で全コンパイル工程を GPU 上実行する実験的 C99 コンパイラ「gpucc」、Linux 6.12.6 カーネルのコンパイルと QEMU 起動を実証</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">開発者 kklemon 氏が、プリプロセス・字句解析（9状態 DFA モノイド）・括弧インデックス・型解析・IR 最適化・レジスタ割り当て・x86-64 コード生成・ELF64 出力の全工程を NVIDIA GPU 上で実行する実験的 C99/GNU-C コンパイラ「gpucc」を GitHub で公開した。ホスト CPU は C パースやコード生成を一切行わず、zlib・Lua 5.4・zstd・mbedTLS で `gcc -O2` とビット同一性を検証したほか、x86_64 SMP 版 Linux 6.12.6 カーネルの全 1,648 C ファイルを GPU でコンパイルして QEMU で起動させることに成功している。</p>
+        <div class="links">
+          <a class="src-link" href="https://github.com/kklemon/gpucc" target="_blank" rel="noopener noreferrer">GitHub: kklemon/gpucc</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>言語モデルをゼロから構築する——40C3講演</h3>
-        <p>Chaos Communication Congress（40C3）にて、小規模で個性的な言語モデルをゼロから構築する取り組みを紹介する講演動画が公開されました。言語が個人の文化や知識を反映する分散型システムであり、多様性が言語変化や概念革新を生むという言語学的視点から、人工言語システムの構築のあり方を論じています。</p>
-        <p class="sources">出典: <a href="https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch">media.ccc.de</a> / <a href="https://news.ycombinator.com/item?id=51106023">Hacker News</a></p>
+        <h3 class="item-title">JavaScript なしで LaTeX 数式をリアルタイム組版する OpenType フォント「TexFont」</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">任意のテキストボックスに LaTeX 数式を入力するだけでフォント自体がリアルタイムに組版し、コピーすると元の LaTeX ソースが得られる OpenType フォント「TexFont」が公開された。158,816個のグリフ置換・配置ルールとアラビア語等の筆記体アンカー機構を応用して分数・行列・添字を 2D 配置し、未見の arXiv 論文 94本に含まれる 75,148数式のうち 75,142個を HarfBuzz 4バージョンと HarfRust で同一出力できたと報告している。</p>
+        <div class="links">
+          <a class="src-link" href="https://theblazehen.github.io/texfont/" target="_blank" rel="noopener noreferrer">TexFont プロジェクトページ</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>Airbnbとの係争でChatGPT・Codexに機密資料を読み込ませた男性が秘密保持命令違反に</h3>
-        <p>2026年12月2日、民泊仲介サービスのAirbnbと商標を巡って係争中のアメリカ人男性に対し、裁判所がAirbnbの訴訟費用の一部負担を命じました。男性は弁護士を付けずにChatGPTで裁判書類を作成し、Airbnbから開示された機密資料の分析にOpenAIのAIエージェント「Codex」を使用していましたが、AIに読み込ませる前に情報漏えい対策を講じている旨をAirbnbへ書面で証明していなかったことが秘密保持命令違反と判断されました。本人は「何もアップロードしていない」と主張しています。</p>
-        <p class="sources">出典: <a href="https://gigazine.net/news/20261229-airbnb-chatgpt-confidential-files/">GIGAZINE</a></p>
+        <h3 class="item-title">EYG 言語の構造型と代数的エフェクトを用いた静的型付きシェル構築の記録</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">開発者 CrowdHailer 氏が 2026年12月29日、型注釈を必須としない構造型システムと代数的エフェクトを備えた言語「EYG」を用い、キー入力ごとの型チェック・直前コマンドの実行結果に基づく型の絞り込み・実行された副作用の履歴表示が可能な静的型付き構造編集シェルの設計を公開した。</p>
+        <div class="links">
+          <a class="src-link" href="https://crowdhailer.me/2026-12-29/statically-typed-shell/" target="_blank" rel="noopener noreferrer">開発ブログ</a>
+          <a class="src-link" href="https://github.com/CrowdHailer/eyg-lang" target="_blank" rel="noopener noreferrer">GitHub: eyg-lang</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>Datasette動画アドベントカレンダーの振り返り：コーディングエージェント活用の制作記</h3>
-        <p>Simon Willison氏は、2026年12月1日から25日にかけてDatasetteエコシステムの新機能を紹介する短い動画を毎日公開したアドベントカレンダー企画の振り返りを投稿しました。全25本のうち22本を自身が、3本をAlex Garcia氏が制作しており、録画・編集のワークフロー、コーディングエージェントを用いた動画編集、注釈付きトランスクリプトの作成、Descriptのクラッシュからの復旧手順などを詳述しています。</p>
-        <p class="sources">出典: <a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/">Simon Willison's Weblog</a></p>
-      </div>
-
-      <h2>コンピュータサイエンス・データ・インフラ</h2>
-
-      <div class="item">
-        <h3>小さな浮動小数点レジスタで大規模なイベント数を近似カウントする手法</h3>
-        <p>Tony Finch氏が、1978年にACMで発表されたRobert Morris氏による近似カウントアルゴリズム（1バイトのレジスタに対数値を保持し、カウントに応じた確率でインクリメントする手法）を起点に、小さな浮動小数点レジスタを用いて大規模なイベント数を数える手法について解説しました。</p>
-        <p class="sources">出典: <a href="https://dotat.at/@/2026-12-02-approx-count.html">dotat.at</a> / <a href="https://news.ycombinator.com/item?id=51086379">Hacker News</a></p>
+        <h3 class="item-title">NTP Pool、国別の IPv4 DNS クエリ数とサーバー容量の不均衡データを公開（80カ国中 55カ国が容量不足）</h3>
+        <p class="item-date">一次資料公開日: 2026-12-27</p>
+        <p class="item-summary">NTP Pool は 2026年12月27日、12月25日〜28日の IPv4 DNS クエリ統計をもとに国別のサーバー容量偏在を公表した。全クエリの 0.1% 以上を占める 80カ国のうち 55カ国がクエリ比率に見合うサーバー容量（net speed）を下回っており、30カ国は 10分の1未満にとどまる。現状は各国ゾーンにその国内サーバーのみを割り当てているが、近く余剰サーバーを不足国へ融通できる仕組みを導入予定としている。</p>
+        <div class="links">
+          <a class="src-link" href="https://news.ntppool.org/2026/12/country-capacity/" target="_blank" rel="noopener noreferrer">NTP Pool News</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>欧州各国の電力発電・送電状況をリアルタイム可視化する「Europe's Electricity, Live」</h3>
-        <p>ヨーロッパ各国の電力がどこで発電され、どこへ送電されているかを国別にリアルタイムの地図で可視化するウェブサービス「Europe's Electricity, Live（380kv.eu）」が公開されています。</p>
-        <p class="sources">出典: <a href="https://380kv.eu/">380kv.eu</a> / <a href="https://news.ycombinator.com/item?id=51106419">Hacker News</a></p>
+        <h3 class="item-title">Windows の単一ディレクトリで類似ファイル名が 2,322,868 件を超えられない 8.3 短縮名アルゴリズムの限界を解明</h3>
+        <p class="item-date">一次資料公開日: 2026-12-28</p>
+        <p class="item-summary">技術ブログ dreamstation.systems が 2026年12月28日、Windows の NTFS システムドライブ等で有効な 8.3 短縮ファイル名生成アルゴリズムの挙動を解説した。`~1`〜`~4` の連番枯渇後に 16ビットハッシュ付き `~1`〜`~9` へ移行し、さらにハッシュ桁数を削りながら `~10`〜`~999999` まで使い切ると、合計 2,322,868件で枯渇しファイル作成がファイルシステム制限エラーで失敗する仕組みを示している。</p>
+        <div class="links">
+          <a class="src-link" href="https://dreamstation.systems/personal/win83names.html" target="_blank" rel="noopener noreferrer">dreamstation.systems</a>
+        </div>
       </div>
 
       <div class="item">
-        <h3>米国本土の太陽光発電パネル540万基超を収録したデータセット「GM-SEUS v3」</h3>
-        <p>米国本土の地上設置型太陽光発電施設を網羅するデータセット「GM-SEUS（Ground-Mounted Solar Energy in the United States）」のバージョン3が公開されました。バージョン2の340万基から540万基超へと大幅に拡充されたほか、プロジェクトやインバータに関する新しいデータセットも追加されています。</p>
-        <p class="sources">出典: <a href="https://tech.marksblogg.com/american-solar-farms-v3.html">Mark's Blog</a> / <a href="https://news.ycombinator.com/item?id=51109261">Hacker News</a></p>
+        <h3 class="item-title">フロリダ工科大ら、ネオンテトラの虹色素胞（イリドフォア）からレーザー発振を実験実証（APL Photonics）</h3>
+        <p class="item-date">一次資料公開日: 2026-12-28</p>
+        <p class="item-summary">フロリダ工科大学の Nathan Dawson 氏らの研究チームが、熱帯魚ネオンテトラの皮膚にある虹色素胞（厚さ約 24nm のグアニン板状構造）に蛍光色素フルオレセイン塩を浸透させてパルス光を照射し、レーザー発振を観測した実験結果を学術誌『APL Photonics』に発表した。観察角度に応じて発光波長が変化するフォトニック結晶様の特性を確認している。</p>
+        <div class="links">
+          <a class="src-link" href="https://pubs.aip.org/aip/app/article/11/12/126114/3410744/Laser-arrays-from-neon-tetra-iridophores-with" target="_blank" rel="noopener noreferrer">APL Photonics 原論文</a>
+          <a class="src-link" href="https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/" target="_blank" rel="noopener noreferrer">Ars Technica</a>
+        </div>
       </div>
 
-      <div class="item">
-        <h3>F/OSS Comics #18：386BSDの誕生</h3>
-        <p>オープンソースソフトウェアの歴史を漫画で描く「F/OSS Comics」の第18話が公開されました。William Jolitz氏とLynne Jolitz氏がBSD UnixをIntel 386アーキテクチャへ移植し、Dr. Dobb's Journal誌でその成果を共有した386BSD誕生の経緯が描かれています。</p>
-        <p class="sources">出典: <a href="https://fosscomics.com/posts/18.%20The%20Birth%20of%20386BSD/">F/OSS Comics</a> / <a href="https://news.ycombinator.com/item?id=51105800">Hacker News</a></p>
-      </div>
-
-      <h2>科学・研究・教育</h2>
-
-      <div class="item">
-        <h3>系外惑星「β Pictoris b」からのオーロラ電波放射を初検出</h3>
-        <p>Kevin N. Ortiz Ceballos氏ら3名の研究チームは、太陽系外惑星「β Pictoris b」からのオーロラ電波放射を検出したとする論文をarXiv（2609.16720）で公開しました。</p>
-        <p class="sources">出典: <a href="https://arxiv.org/abs/2609.16720">arXiv</a> / <a href="https://news.ycombinator.com/item?id=51108037">Hacker News</a></p>
-      </div>
-
-      <div class="item">
-        <h3>氷が滑りやすい理由を分子シミュレーションで解明：わずか1mmの滑走で摩擦熱が摩擦を激減</h3>
-        <p>ノルウェーのオスロ大学などの研究チームが氷の表面現象を分子レベルでシミュレーションした結果、氷の上をわずか1mmほど滑るだけで発生する摩擦熱によって摩擦が大幅に減少し、さらに滑りやすくなるメカニズムが明らかになりました。</p>
-        <p class="sources">出典: <a href="https://gigazine.net/news/20261229-why-ice-is-so-slippery/">GIGAZINE</a></p>
-      </div>
-
-      <div class="item">
-        <h3>人間の従業員がいない店舗での買い物が、他者への援助や寄付の意欲を低下させる可能性</h3>
-        <p>学術誌『Journal of Marketing』に掲載された研究によると、AIや自動化システムによって人間の従業員が排除された店舗で買い物をした場合、顧客が他人を助けたり寄付を行ったりする向社会的な意欲が低下する可能性があることが示されました。</p>
-        <p class="sources">出典: <a href="https://gigazine.net/news/20261229-hidden-social-cost-cashierless-stores/">GIGAZINE</a></p>
-      </div>
-
-      <div class="item">
-        <h3>米軍が金星を敵機や未確認飛行物体と誤認して撃墜しようとした歴史的事例</h3>
-        <p>テキサス州立大学の天文学者Donald Olson氏は、『Sky &amp; Telescope』誌（2026年5月号）にて、ナポレオン時代の群衆から第二次世界大戦中の防空部隊に至るまで、金星が長年にわたり誤認を引き起こしてきた歴史的事例をまとめました。1945年7月には、マンハッタン計画が進められていたニューメキシコ州ロスアラモス上空で、米陸軍航空軍が謎の物体を迎撃・撃墜するため戦闘機を緊急発進させた事例などが紹介されています。</p>
-        <p class="sources">出典: <a href="https://news.txst.edu/research-and-innovation/2026/us-military-tried-to-shoot-down-the-planet-venus.html">Texas State University Newsroom</a> / <a href="https://news.ycombinator.com/item?id=51101836">Hacker News</a></p>
-      </div>
-
-      <div class="item">
-        <h3>X線・CT・超音波・PET・MRIの仕組みを3Dで学べるインタラクティブ教材</h3>
-        <p>体を切開せずに内部を観察する医療画像診断技術（X線、CT、超音波、ドップラー、PET、MRI）の仕組みを、ブラウザ上で各装置を操作しながら学べる無料の3Dインタラクティブ教材（全8レッスン）が公開されました。CTスキャナの回転による断層像の形成や、MRIパルスによる水素原子核の挙動などを視覚的に体験できます。</p>
-        <p class="sources">出典: <a href="https://iamtechartist.com/medical-imaging/">iamtechartist.com</a> / <a href="https://news.ycombinator.com/item?id=51085018">Hacker News</a></p>
-      </div>
-    </article>
-  </main>
+    </div>
+  </section>
+</article>
+</main>
 </body>
 </html>
