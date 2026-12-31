@@ -1,179 +1,505 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>技術ニュースまとめ 2026-12-31</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="description" content="2026年12月31日のテックニュースまとめ（セキュリティ・暗号、OS・Linux・デスクトップ、開発ツール・技術エッセイ、コンパイラ・形式検証・AI・科学）">
+<title>テックニュースまとめ — 2026年12月31日</title>
+<style>
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --card: #fafafa;
+    --card-foreground: #171717;
+    --muted: #f4f4f5;
+    --muted-foreground: #52525b;
+    --secondary: #f4f4f5;
+    --secondary-foreground: #18181b;
+    --accent: #e4e4e7;
+    --accent-foreground: #18181b;
+    --primary: #171717;
+    --primary-foreground: #ffffff;
+    --border: #e5e5e5;
+    --radius: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #fafafa;
-      --fg: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #1d4ed8;
-      --card: #ffffff;
+      --background: #0f1115;
+      --foreground: #eceef2;
+      --card: #161920;
+      --card-foreground: #eceef2;
+      --muted: #1e222b;
+      --muted-foreground: #a1a8b8;
+      --secondary: #1e222b;
+      --secondary-foreground: #e4e7ee;
+      --accent: #2a303d;
+      --accent-foreground: #ffffff;
+      --primary: #e4e7ee;
+      --primary-foreground: #0f1115;
+      --border: #2a303d;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111827;
-        --fg: #f3f4f6;
-        --muted: #9ca3af;
-        --border: #374151;
-        --accent: #60a5fa;
-        --card: #1f2937;
-      }
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
-      line-height: 1.75;
-      color: var(--fg);
-      background: var(--bg);
-      margin: 0;
-      padding: 1.5rem 1rem 4rem;
-    }
-    main {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-    header {
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 1rem;
-      margin-bottom: 2rem;
-    }
-    h1 {
-      font-size: 1.75rem;
-      margin: 0 0 0.4rem;
-    }
-    .meta {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    h2 {
-      font-size: 1.3rem;
-      margin: 2.5rem 0 1rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.1rem 1.3rem;
-      margin-bottom: 1.1rem;
-    }
-    .item h3 {
-      font-size: 1.08rem;
-      margin: 0 0 0.55rem;
-      line-height: 1.45;
-    }
-    .item p {
-      margin: 0 0 0.65rem;
-    }
-    .links {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin: 0;
-    }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-  </style>
+  }
+  * { box-sizing: border-box; }
+  body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 18px 48px;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .top-nav {
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .top-nav a {
+    color: var(--muted-foreground);
+    text-decoration: none;
+  }
+  .top-nav a:hover {
+    text-decoration: underline;
+    color: var(--foreground);
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+  .section {
+    margin-bottom: 28px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .section-count {
+    font-size: 11px;
+    font-family: ui-monospace, monospace;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .item {
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .item-title {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .item-date {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+  .item-summary {
+    margin: 0 0 10px 0;
+    font-size: 13.5px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .src-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    text-decoration: none;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    border: 1px solid var(--border);
+  }
+  .src-link:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+</style>
 </head>
 <body>
-  <main>
-    <article>
-      <header>
-        <h1>技術ニュースまとめ 2026-12-31</h1>
-        <p class="meta">対象期間: 2026-12-30 06:02 〜 2026-12-31 06:01 JST（11件）</p>
-      </header>
+<main>
+<article>
+  <nav class="top-nav"><a href="../index.html">← ニュース一覧へ戻る</a></nav>
+  <header class="header">
+    <h1>テックニュースまとめ</h1>
+    <div class="meta">2026年12月31日</div>
+  </header>
 
-      <section>
-        <h2>セキュリティ・プライバシー</h2>
+  <section class="section">
+    <div class="section-head">
+      <h2>セキュリティ・暗号・プライバシー</h2>
+      <span class="section-count">6</span>
+    </div>
+    <div class="items">
 
-        <div class="item">
-          <h3>年末年始に予防措置やインシデント復旧でオンラインサービスを停止・制限した18カ国140組織の一覧</h3>
-          <p>Adrian Krebs 氏が 2026年12月30日（21:56 CET 更新）に公開したリストによると、2026年12月から2027年1月にかけて、サイバーインシデントからの復旧や予防措置としてオンラインサービスを停止または利用制限している組織が18カ国で140件確認されている。サイト上ではフランス国民議会や Springer Nature、スイスの決済・小売サービスなど各組織のメタデータとスクリーンショットが閲覧可能で、追加報告は GitHub リポジトリで広く受け付けている。</p>
-          <p class="links">出典: <a href="https://www.adriankrebs.ch/blog/holiday-shutdowns/">A list of websites that are closed for the holidays</a>（2026-12-30） / <a href="https://github.com/AdrianKrebs/holiday-shutdowns">GitHub</a> / <a href="https://news.ycombinator.com/item?id=51117176">HN</a></p>
+      <div class="item">
+        <h3 class="item-title">NIST、耐量子暗号（PQC）移行スケジュールを前倒し：P-256・Ed25519 を即時非推奨、2027年末で使用禁止へ</h3>
+        <p class="item-date">一次資料更新日: 2026-12-30</p>
+        <p class="item-summary">米国立標準技術研究所（NIST）は 2026年12月30日に「Cryptographic Algorithm Transitions」ページを更新し、量子計算機の進展および米フロンティア研究所が開示した暗号解析の進展を踏まえ、ML-KEM（FIPS 203）・ML-DSA（FIPS 204）・SLH-DSA（FIPS 205）への移行を前倒しした（従来の SP 800-131A および NIST IR 8547 に優先）。P-256 や Ed25519 を含む 384ビット未満の楕円曲線暗号は即時非推奨（2027年12月31日以降はレガシー検証を除き禁止）、FIPS 186型パラメータの有限体 DH・MQV は即時禁止、RSA および P-384 以上の楕円曲線は 2028年末に非推奨、2032年末に原則禁止とする計画を明示した。</p>
+        <div class="links">
+          <a class="src-link" href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" rel="noopener noreferrer">NIST CSRC 公式ページ</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51125724" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
+      </div>
 
-        <div class="item">
-          <h3>40C3講演：ターミナルエミュレータのエスケープシーケンス応答によるフィンガープリンティングと情報漏洩</h3>
-          <p>第40回 Chaos Communication Congress（40C3）の講演「Fingerprinting the Terminally Online: Lies, Damned Lies, and TERM=xterm-256color」で、講演者 inspect 氏が現代のターミナルエミュレータにおけるエスケープシーケンス応答（answerback）経由の情報漏洩リスクを検証した。多くの端末が互換性のため <code>TERM=xterm-256color</code> を名乗る一方で、細工された数キロバイトのエスケープシーケンスを受け取ると、バージョン・画面サイズ・フォント・ユーザー名・導入済みソフトウェアなどの固有情報を返す挙動があることをカスタム SSH サーバーによる実験で示した。複数のエミュレータにバグ報告と修正が行われたが、多くは仕様通りとして残っており、SSH アプリの普及に伴う脅威モデルの未整備が指摘されている。</p>
-          <p class="links">出典: <a href="https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color">media.ccc.de（40C3講演動画）</a> / <a href="https://news.ycombinator.com/item?id=51118740">HN</a></p>
+      <div class="item">
+        <h3 class="item-title">暗号メーリングリスト投稿「Cryptography's Main-Character-Syndrome Problem」：現場の侵害原因と暗号パニックの乖離を議論</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">metzdowd の Cryptography メーリングリストにて、データ漏洩が豪州・NZで週164件、オランダで週500件超発生する一方で、暗号業界が実用性の乏しい理論攻撃やアルゴリズム刷新に過剰反応しているとする技術エッセイが投稿された。2012年に4,000以上のドメインで384ビット等の脆弱な DKIM 鍵が見つかり、14年後も2,500組織が1024ビット未満の鍵を使い続けているが、実際の攻撃者は暗号解読ではなく設定不備やアプリケーション層の穴を突いていると指摘し、セキュリティ対策の優先度を再考すべきだと論じている。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html" target="_blank" rel="noopener noreferrer">Cryptography ML 投稿</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51125003" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
+      </div>
 
-        <div class="item">
-          <h3>Withings、GrapheneOS など代替 Android OS からのアプリ利用制限を撤回</h3>
-          <p>健康機器メーカーの Withings は、Android アプリのセキュリティ強化アップデート（v26.50）によって Google Play ストア非経由の環境や GrapheneOS などの代替 Android OS でアプリが利用できなくなっていた問題について、方針を撤回すると公式サポートフォーラムで発表した。顧客のデバイス利用を妨げる意図はなかったとし、2027年1月4日（月）に段階的配信を予定しているバージョン 27.01 で従来のアクセスを復旧するとしている。</p>
-          <p class="links">出典: <a href="https://support.withings.com/hc/en-us/community/posts/54581480694033">Withings Support 公式発表</a> / <a href="https://news.ycombinator.com/item?id=51121469">HN</a></p>
+      <div class="item">
+        <h3 class="item-title">年末年始に予防措置やインシデント復旧でオンラインサービスを停止・制限した18カ国140組織の一覧</h3>
+        <p class="item-date">一次資料公開日: 2026-12-30</p>
+        <p class="item-summary">Adrian Krebs 氏が 2026年12月30日に公開したリストによると、2026年12月から2027年1月にかけて、サイバーインシデントからの復旧や予防措置としてオンラインサービスを停止または利用制限している組織が18カ国で140件確認されている。サイト上ではフランス国民議会や Springer Nature、スイスの決済・小売サービスなど各組織のメタデータとスクリーンショットが閲覧可能で、追加報告は GitHub リポジトリで受け付けている。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.adriankrebs.ch/blog/holiday-shutdowns/" target="_blank" rel="noopener noreferrer">Adrian Krebs ブログ</a>
+          <a class="src-link" href="https://github.com/AdrianKrebs/holiday-shutdowns" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51117176" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
-      </section>
+      </div>
 
-      <section>
-        <h2>OS・Linux・デスクトップ環境</h2>
-
-        <div class="item">
-          <h3>Linux 7.5、dentry 参照カウントを atomic_long_t へ刷新し最大 4.2 倍のスケーラビリティ向上</h3>
-          <p>Linus Torvalds 氏は 2026年12月29日、Christian Brauner 氏による VFS の dentry 参照カウント刷新パッチを Linux 7.5 にマージした。従来の <code>lockref</code> 実装では 32 ビット参照カウントのオーバーフローリスクと、<code>d_lock</code> 保持時に全スレッドがロック取得を強いられるスケーリング上のボトルネックがあった。今回の変更では <code>d_time</code> を廃止して構造体サイズを 192 バイトに維持したまま、<code>file_ref</code> と同様の <code>atomic_long_t</code> ベースの参照カウントへ移行した。AMD EPYC 9754（256 CPU）、Intel Xeon 6975P-C（192 CPU）、Graviton4（192 CPU）での計測では、同一ファイル・ディレクトリに対する並列処理で <code>stat()</code> が 1.7〜3.2 倍、<code>open(O_PATH)/close()</code> が 1.5〜4.1 倍、<code>stress-ng chdir</code> が 1.7〜4.2 倍高速化されている。</p>
-          <p class="links">出典: <a href="https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+/cbfa59f47d1c78920e9e69779740a65080491d96">Linux Git コミット cbfa59f4</a>（2026-12-29） / <a href="https://www.phoronix.com/news/Linux-7.5-Dentry-Refcounts">Phoronix</a></p>
+      <div class="item">
+        <h3 class="item-title">40C3講演：ターミナルエミュレータのエスケープシーケンス応答によるフィンガープリンティングと情報漏洩</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">第40回 Chaos Communication Congress（40C3）の講演で、inspect 氏が現代のターミナルエミュレータにおけるエスケープシーケンス応答経由の情報漏洩リスクを検証した。互換性のため `TERM=xterm-256color` を名乗る端末でも、細工された数キロバイトのエスケープシーケンスを受け取ると、バージョン・画面サイズ・フォント・ユーザー名・導入済みソフトウェアなどの固有情報を返す挙動があることをカスタム SSH サーバーの実験で実証した。</p>
+        <div class="links">
+          <a class="src-link" href="https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color" target="_blank" rel="noopener noreferrer">media.ccc.de（40C3講演）</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51118740" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
+      </div>
 
-        <div class="item">
-          <h3>独立系ブラウザ「Ladybird」が Windows 向けネイティブアルファ版（v2026.53.0）を公開</h3>
-          <p>Ladybird プロジェクトの Andreas Kling 氏は 2026年12月30日、macOS・Linux に続き Windows 向けネイティブアルファビルドの提供をバージョン 2026.53.0 から開始したと発表した（前回 2026-12-26 の v2026.52.0 時点では未提供だった Windows 対応が今回初めて追加された）。x64 環境向けで、macOS・Linux と同一の独自エンジンを用い、Direct3D による描画、GPU 動画デコード、Web コンテンツのサンドボックス実行、Windows のスペルチェックやメディア制御との統合、自動更新機能を備える。アルファ段階のためセキュリティ保証はなく、クラッシュ報告やサイト不具合報告を通じたフィードバックを募っている。</p>
-          <p class="links">出典: <a href="https://ladybird.org/posts/windows-alpha/">Ladybird 公式ブログ</a>（2026-12-30） / <a href="https://news.ycombinator.com/item?id=51120999">HN</a></p>
+      <div class="item">
+        <h3 class="item-title">Withings、GrapheneOS など代替 Android OS からのアプリ利用制限を撤回</h3>
+        <p class="item-date">一次資料公開日: 2026-12-30</p>
+        <p class="item-summary">健康機器メーカーの Withings は、Android アプリのセキュリティ強化アップデート（v26.50）によって Google Play ストア非経由の環境や GrapheneOS などの代替 Android OS でアプリが利用できなくなっていた問題について方針を撤回すると公式サポートフォーラムで発表した。2027年1月4日（月）に段階的配信を予定しているバージョン 27.01 で従来のアクセスを復旧するとしている。</p>
+        <div class="links">
+          <a class="src-link" href="https://support.withings.com/hc/en-us/community/posts/54581480694033" target="_blank" rel="noopener noreferrer">Withings 公式発表</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51121469" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
+      </div>
 
-        <div class="item">
-          <h3>Wayland コンポジタ「Niri v26.12」リリース：キーリリースバインドや汎用修飾キートリガーを追加</h3>
-          <p>スクロール型タイリング Wayland コンポジタ「Niri」のバージョン 26.12 がリリースされた。主な新機能として、キーを離した瞬間に発火する「リリースバインド（<code>release {}</code>）」と、<code>Ctrl</code>・<code>Shift</code>・<code>Alt</code>・<code>Super</code> などの修飾キー自体をトリガーにできる汎用修飾キートリガーが追加され、GNOME のように Super キー単押しでオーバービューを開いたり、<code>Alt+Shift</code> の押下順に依存せずキーボードレイアウトを切り替えたりできるようになった。また、最小サポート Rust バージョンが 1.88 に引き上げられ、<code>libdisplay-info 0.4</code> 対応、<code>niri-session</code> の bash 依存解消、<code>oo7-portal</code> の優先シークレットポータル設定、リポジトリからの git-lfs 廃止も実施された。</p>
-          <p class="links">出典: <a href="https://github.com/niri-wm/niri/releases/tag/v26.12">GitHub Release v26.12</a> / <a href="https://www.phoronix.com/news/Niri-26.12-Released">Phoronix</a></p>
+      <div class="item">
+        <h3 class="item-title">Nostr 上のエンドツーエンド暗号化コミュニティプロトコル「Concord」</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">電話番号やメールアドレス不要で Discord 相当のコミュニティ・チャンネル・ロール権限・音声/ビデオ通話・消えるメッセージを Nostr リレー上で実現するオープンプロトコル「Concord」が公開された。すべてのメッセージは端末側で暗号化されてからリレーへ分散送信されるため、リレー運営者は内容の閲覧やメンバー一覧の取得、権限管理への介入ができない設計となっている。</p>
+        <div class="links">
+          <a class="src-link" href="https://concordprotocol.org/" target="_blank" rel="noopener noreferrer">Concord Protocol</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51119817" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
+      </div>
 
-        <div class="item">
-          <h3>GNU Hurd 2026年Q3進捗報告：3種の init システム対応、RISC-V 実機起動、AI パッチ方針を公表</h3>
-          <p>GNU Hurd プロジェクトは 2026年第3四半期（Q3）のステータス報告を公開した。Gentoo 開発者の取り組みにより、Hurd は Debian の sysvinit、Guix の GNU Shepherd、Gentoo の OpenRC という3種類の init システムで動作するようになった。また、GNU Mach が QEMU 上の riscv64 に加えて StarFive JH7110 SoC 搭載の riscv64 実機でも起動に成功したほか、動的にパーティションを扱う <code>partfs</code> トランスレータの完成や <code>overlayfs</code> トランスレータの RFC パッチ提出も報告された。さらに、メーリングリストへ AI 生成パッチが届き始めたことに触れ、公式ポリシーは未策定ながら大規模な AI 生成コードはマージしない一方、SMP などのデバッグに AI を活用する開発者がいる現状を明らかにした。</p>
-          <p class="links">出典: <a href="https://www.gnu.org/software/hurd/news/2026-q3.html">GNU Hurd Q3 2026 Status Report</a> / <a href="https://www.phoronix.com/news/GNU-Hurd-Q3-2026">Phoronix</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>OS・Linux・デスクトップ環境</h2>
+      <span class="section-count">9</span>
+    </div>
+    <div class="items">
+
+      <div class="item">
+        <h3 class="item-title">Linux 7.5、dentry 参照カウントを atomic_long_t へ刷新し最大 4.2 倍のスケーラビリティ向上</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">Linus Torvalds 氏は 2026年12月29日、Christian Brauner 氏による VFS の dentry 参照カウント刷新パッチを Linux 7.5 にマージした。従来の `lockref` から `atomic_long_t` ベースへ移行して構造体サイズを 192 バイトに維持しつつロック競合を解消し、AMD EPYC 9754（256 CPU）・Intel Xeon 6975P-C（192 CPU）・Graviton4（192 CPU）での計測で `stat()` が 1.7〜3.2 倍、`open(O_PATH)/close()` が 1.5〜4.1 倍、`stress-ng chdir` が 1.7〜4.2 倍高速化された。</p>
+        <div class="links">
+          <a class="src-link" href="https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+/cbfa59f47d1c78920e9e69779740a65080491d96" target="_blank" rel="noopener noreferrer">Linux Git コミット</a>
+          <a class="src-link" href="https://www.phoronix.com/news/Linux-7.5-Dentry-Refcounts" target="_blank" rel="noopener noreferrer">Phoronix</a>
         </div>
-      </section>
+      </div>
 
-      <section>
-        <h2>コンパイラ・形式検証・数学</h2>
-
-        <div class="item">
-          <h3>高速かつ形式検証済みの WebAssembly コンパイラ「Unute」の論文が公開（arXiv:2612.42643）</h3>
-          <p>Shun Kashiwa 氏ら6名の研究チームは 2026年12月26日、Rocq（旧 Coq）で実装・形式検証された初の高速 WebAssembly 1.0 コンパイラ「Unute」の論文を arXiv に公開した。AI エージェントに仕様と証明の両方を任せた初期の試みでは、10万行の機械検証済み証明と全テスト合格を得たものの仕様自体に微妙な誤りがあったため、WasmCert-Coq と CompCert の信頼できる意味論を基盤とし、約2,400行の仕様と約4,000行のコンパイラ本体を人間が記述した上で、約5万行の証明を AI エージェントで生成（約20時間）する手法を採った。SPEC 2006 の評価実験では、CompCert バックエンドを用いつつ Clang ビルドの本番 wasm2c と同等の速度を達成し、vWasm の2倍以上高速だったと報告している。</p>
-          <p class="links">出典: <a href="https://arxiv.org/abs/2612.42643">arXiv:2612.42643</a>（2026-12-26） / <a href="https://arxiv.org/html/2612.42643v1">HTML版</a> / <a href="https://news.ycombinator.com/item?id=51115843">HN</a></p>
+      <div class="item">
+        <h3 class="item-title">Linux 7.5、Ceph カーネルクライアントの読み込み帯域幅を最大 5 倍に改善</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">Linux 7.5 のマージウィンドウにおいて、分散ストレージ Ceph のカーネルクライアント向けに読み込み帯域幅を最大 5 倍に引き上げる最適化パッチ群が取り込まれた。</p>
+        <div class="links">
+          <a class="src-link" href="https://lore.kernel.org/lkml/20261229183305.3129770-1-idryomov@gmail.com/" target="_blank" rel="noopener noreferrer">LKML プルリクエスト</a>
+          <a class="src-link" href="https://www.phoronix.com/news/Linux-7.5-Ceph" target="_blank" rel="noopener noreferrer">Phoronix</a>
         </div>
+      </div>
 
-        <div class="item">
-          <h3>constantterm/gln 内の2つの独立したリーマン予想の合成証明を抽出した解説モノグラフ・構造監査が公開</h3>
-          <p>2026年12月に公開された匿名の大規模 Lean 4 リポジトリ <code>constantterm/gln</code>（約1,816万行・12万9,496ファイル）について、MASS RESEARCH がその内部に含まれるリーマン予想の2つの互いに素な合成証明を抽出し、人間が読める形式の解説モノグラフと構造監査を公開した（前回 2026-12-30 のリポジトリ公開報告からの続報）。Proof A（548ファイル・8万6,548行）は全数体のデデキント・リーマン予想を、Proof B（649ファイル・8万9,110行、Proof A と共有ファイルなし）は Mathlib 標準の <code>_root_.RiemannHypothesis</code> およびヘッケ L 関数のリーマン予想をそれぞれ扱う。両証明とも <code>sorry</code>・カスタム公理・カーネル回避はなく、MIT の Andrew V. Sutherland 氏による独立した自動検証トラッカーでも標準の3公理のみでカーネル検査を通過したと報告されており、3万7,779行のカスタム定義 <code>Challenge.lean</code> を経由せず標準 Mathlib 定義へ直接接続している点が整理されている。</p>
-          <p class="links">出典: <a href="https://massr.net/maths/two-synthetic-rh/">Two Synthetic Proofs of the Riemann Hypothesis (MASS RESEARCH)</a> / <a href="https://math.mit.edu/~drew/gln/">MIT 検証トラッカー</a> / <a href="https://news.ycombinator.com/item?id=51123175">HN</a></p>
+      <div class="item">
+        <h3 class="item-title">NVIDIA、Vulkan Video 上に構築したオープンソースの VA-API ドライバを開発</h3>
+        <p class="item-date">一次資料公開日: 2026-12-30</p>
+        <p class="item-summary">NVIDIA が標準の Vulkan Video インターフェース上に構築したオープンソースの Video Acceleration API（VA-API）実装（`vk_video_vaapi`）を GitHub の `nvpro-samples/vk_video_samples` ブランチで公開した。Linux 環境におけるハードウェア動画デコード／エンコードの標準 API である VA-API を Vulkan Video 経由で提供する取り組みとなる。</p>
+        <div class="links">
+          <a class="src-link" href="https://github.com/nvpro-samples/vk_video_samples/tree/vaapi-vulkan_drv_video/vk_video_vaapi" target="_blank" rel="noopener noreferrer">GitHub: vk_video_vaapi</a>
+          <a class="src-link" href="https://www.phoronix.com/news/NVIDIA-VA-API-On-Vulkan" target="_blank" rel="noopener noreferrer">Phoronix</a>
         </div>
-      </section>
+      </div>
 
-      <section>
-        <h2>AI・宇宙通信</h2>
-
-        <div class="item">
-          <h3>LLM の仕組みをバイグラムモデルからトランスフォーマーまでインタラクティブに解説する視覚ガイド「How LLMs work」</h3>
-          <p>Jonathan Huang 氏は 2026年12月29日、大規模言語モデル（LLM）が次トークン予測によって文章を生成する仕組みを直感的に学べるインタラクティブ視覚ガイド「How LLMs work」を公開した。「The capital of France is」に続く単語を予測する例を起点に、単純なバイグラム言語モデルの確率表と自己回帰生成、文脈長を増やすと表のサイズが指数関数的に増大し未知の組み合わせに対処できなくなる限界、そしてトランスフォーマーベースの LLM がどのように確率分布を出力するかまでを、ブラウザ上で実行できるデモとともに段階的に解説している。</p>
-          <p class="links">出典: <a href="https://www.jonathanlhuang.com/llms/">How LLMs work · Jonathan Huang</a>（2026-12-29） / <a href="https://news.ycombinator.com/item?id=51120884">HN</a></p>
+      <div class="item">
+        <h3 class="item-title">独立系ブラウザ「Ladybird」が Windows 向けネイティブアルファ版（v2026.53.0）を公開</h3>
+        <p class="item-date">一次資料公開日: 2026-12-30</p>
+        <p class="item-summary">Ladybird プロジェクトの Andreas Kling 氏は 2026年12月30日、macOS・Linux に続き Windows（x64）向けネイティブアルファビルドの提供を v2026.53.0 から開始した（前回 2026-12-26 の v2026.52.0 時点では未提供だった Windows 対応を初追加）。Direct3D 描画、GPU 動画デコード、Web コンテンツのサンドボックス実行、自動更新機能を備える。</p>
+        <div class="links">
+          <a class="src-link" href="https://ladybird.org/posts/windows-alpha/" target="_blank" rel="noopener noreferrer">Ladybird 公式ブログ</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51120999" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
+      </div>
 
-        <div class="item">
-          <h3>SpaceX、605基の衛星で月と地球を結ぶ通信・測位ネットワーク「Lunarlink」計画を米 FCC に申請</h3>
-          <p>SpaceX は Starlink の技術を基盤に地球と月を結ぶ通信ネットワーク「Lunarlink」を開発していると明らかにし、米連邦通信委員会（FCC）へ認可を申請した（申請番号 <code>SAT-LOA-20261228-00510</code>）。申請計画によると、月面全域および月周回空間（シスルナ空間）での高速通信中継用に605基の衛星を配置する予定で、衛星の耐用年数は5年とし定期的に交換する。通信バックボーンに加えて、GPS と同様の測位・ナビゲーションシステムや時間同期信号の提供も予定されている一方、打ち上げスケジュールや予想コスト、資金調達方法は提出書類に記載されていない。</p>
-          <p class="links">出典: <a href="https://fccprod.servicenowservices.com/icfs?id=ibfs_application_summary&amp;number=SAT-LOA-20261228-00510">FCC ICFS 申請 SAT-LOA-20261228-00510</a> / <a href="https://gigazine.net/news/20261230-spacex-lunarlink/">GIGAZINE</a>（2026-12-30）</p>
+      <div class="item">
+        <h3 class="item-title">Wayland コンポジタ「Niri v26.12」リリース：キーリリースバインドや汎用修飾キートリガーを追加</h3>
+        <p class="item-date">一次資料公開日: 2026-12-30</p>
+        <p class="item-summary">スクロール型タイリング Wayland コンポジタ「Niri」の v26.12 が公開された。キーを離した瞬間に発火するリリースバインド（`release {}`）と修飾キー自体をトリガーにできる汎用修飾キートリガーを追加したほか、最小 Rust バージョンの 1.88 引き上げ、`niri-session` の bash 依存解消、git-lfs 廃止を実施した。</p>
+        <div class="links">
+          <a class="src-link" href="https://github.com/niri-wm/niri/releases/tag/v26.12" target="_blank" rel="noopener noreferrer">GitHub Release v26.12</a>
+          <a class="src-link" href="https://www.phoronix.com/news/Niri-26.12-Released" target="_blank" rel="noopener noreferrer">Phoronix</a>
         </div>
-      </section>
-    </article>
-  </main>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">GNU Hurd、2026年 Q3・Q4 進捗報告：UEFI と NVMe SSD からの起動を達成、3種の init システムと RISC-V 実機に対応</h3>
+        <p class="item-date">一次資料公開日: 2026-12-31</p>
+        <p class="item-summary">GNU Hurd プロジェクトが 2026年 Q3・Q4 の進捗報告を相次いで公開した。Q3 では Debian の sysvinit・Guix の GNU Shepherd・Gentoo の OpenRC の3種の init システム対応、StarFive JH7110 実機での riscv64 起動、`partfs` トランスレータ完成、AI 生成パッチへの方針を報告。続く Q4 では長年の課題だった UEFI 環境での起動と NVMe SSD からの初期起動に成功した。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.gnu.org/software/hurd/news/2026-q4.html" target="_blank" rel="noopener noreferrer">GNU Hurd Q4 報告</a>
+          <a class="src-link" href="https://www.gnu.org/software/hurd/news/2026-q3.html" target="_blank" rel="noopener noreferrer">GNU Hurd Q3 報告</a>
+          <a class="src-link" href="https://www.phoronix.com/news/GNU-Hurd-NVMe-SSD-UEFI" target="_blank" rel="noopener noreferrer">Phoronix</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">EndeavourOS「Triton」リリース：KDE Plasma Wayland ライブ環境と COSMIC デスクトップ選択肢を追加</h3>
+        <p class="item-date">一次資料公開日: 2026-12-31</p>
+        <p class="item-summary">Arch Linux ベースディストリビューション EndeavourOS の年末リリース「Triton」が公開された。ライブ環境が KDE Plasma Wayland セッションに移行し、インストーラのデスクトップ環境選択肢に System76 の Rust 製デスクトップ「COSMIC」などが追加されている。</p>
+        <div class="links">
+          <a class="src-link" href="https://endeavouros.com/news/new-de-and-wm-options-and-live-environment-running-wayland-this-is-triton/" target="_blank" rel="noopener noreferrer">EndeavourOS 公式発表</a>
+          <a class="src-link" href="https://www.phoronix.com/news/EndeavourOS-Triton" target="_blank" rel="noopener noreferrer">Phoronix</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">ユーザー空間 x86_64 実行環境「Box64 v0.4.6」リリース：スケーラビリティ修正と非 4K ページサイズ対応を強化</h3>
+        <p class="item-date">一次資料公開日: 2026-12-31</p>
+        <p class="item-summary">ARM64・RISC-V 64-bit・LoongArch 上の Linux で x86_64 バイナリを実行する Box64 の v0.4.6 が公開された。多コア環境でのスケーラビリティ修正と、16KB/64KB などの非 4K ページサイズ環境における挙動改善が盛り込まれている。</p>
+        <div class="links">
+          <a class="src-link" href="https://github.com/ptitSeb/box64/releases/tag/v0.4.6" target="_blank" rel="noopener noreferrer">GitHub Release v0.4.6</a>
+          <a class="src-link" href="https://box86.org/2026/12/new-box64-v0-4-6-release/" target="_blank" rel="noopener noreferrer">Box86/64 公式ブログ</a>
+          <a class="src-link" href="https://www.phoronix.com/news/Box64-0.4.6-Released" target="_blank" rel="noopener noreferrer">Phoronix</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">LWN 解説：オープンソース文書管理システム「Paperless-ngx」の現在地</h3>
+        <p class="item-date">一次資料公開日: 2026-12-30</p>
+        <p class="item-summary">LWN.net が 2026年12月30日、Paperless / Paperless-ng から発展したオープンソース文書管理システム「Paperless-ngx」の機能解説記事を公開した。スキャン文書の OCR、タグ管理、全文検索、文書更新イベントをトリガーにした自動ワークフローなどを取り上げている。</p>
+        <div class="links">
+          <a class="src-link" href="https://lwn.net/Articles/1107829/" target="_blank" rel="noopener noreferrer">LWN.net</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>開発ツール・ハードウェア・技術エッセイ</h2>
+      <span class="section-count">7</span>
+    </div>
+    <div class="items">
+
+      <div class="item">
+        <h3 class="item-title">ターミナル内で 60fps のグラフ・Web ページ・WebGL を描画する OSS「Terminal Graphics Kit（tgk）」</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">ローカルおよび SSH 経由のターミナル内で、インタラクティブなチャート・ライブ Web ページ（Ladybird レンダラ利用）・WebGL・wgpu 描画を 60fps でストリーミング表示する MIT ライセンスのオープンソースツール「tgk」が公開された。差分ピクセルのみ送信してアイドル時の CPU 消費を抑え、`tg` CLI・Rust ライブラリ・Claude Code プラグインとして提供されている。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.tgk.dev/" target="_blank" rel="noopener noreferrer">tgk 公式サイト</a>
+          <a class="src-link" href="https://github.com/terminal-graphics/tgk" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51123381" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">40C3講演：安価な ESP32-C3 の非公開ハードウェア機能で 1.5 ナノ秒精度の Wi-Fi 測距を解放</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">40C3 の講演で Daniel v. Kirschten 氏と maxdos 氏が、約1ユーロのマイコン ESP32-C3 のクローズドソースライブラリ内部で使われていた未公開の Wi-Fi パケットタイムスタンプ機能（精度約 1.5 ナノ秒）を解析・抽出し、開発者が独自プロトコルから直接利用できるサードパーティライブラリを作成した経緯を発表した。IEEE 802.11mc FTM の制約を超え、高価な SDR なしで屋内測位や近接認証の実験が可能になる。</p>
+        <div class="links">
+          <a class="src-link" href="https://media.ccc.de/v/40c3-2680-how-we-liberated-wifi-based-distance-measurement-on-proprietary-hardware-esp32-c3" target="_blank" rel="noopener noreferrer">media.ccc.de（40C3講演）</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51095175" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">32 KiB 離れていても発生する奇妙なフォルスシェアリング現象の検証（Spooky False Sharing at a Distance）</h3>
+        <p class="item-date">一次資料公開日: 2026-12-27</p>
+        <p class="item-summary">開発者 orlp 氏が 2026年12月27日、共有読み取り専用領域（256 KiB）と各スレッド専用の 256 バイト領域（アトミック RMW 実行）を 16 KiB ページサイズ以上離しても、クラスタをまたぐ 7 スレッド以上の並列実行時に 3〜4 倍の速度低下が起き、32 KiB 以上離して初めて解消する現象を実験コード付きで報告した。プリフェッチャ由来の干渉と推測しつつ原因究明の知見を募っている。</p>
+        <div class="links">
+          <a class="src-link" href="https://orlp.net/blog/spooky-false-sharing/" target="_blank" rel="noopener noreferrer">orlp.net ブログ</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51076460" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">ARM のハードウェア JVM「Jazelle」を深掘り解説：BXJ 命令で Java バイトコードを直接実行する仕組み</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">開発者 FractalFir 氏が、2000年代のメモリ数百 KB 級の携帯電話向けに ARM が搭載したハードウェア Java 実行機構「Jazelle」の技術解説記事を公開した。`BXJ` 命令で Java バイトコード実行へ遷移し、命令デコーダ直前の薄いハードウェア層で ARM 命令へ変換しつつ未対応命令はソフトウェアハンドラへフォールバックする仕組みや、実機での OpenJDK 17 との動作比較を詳しく解説している。</p>
+        <div class="links">
+          <a class="src-link" href="https://fractalfir.github.io/generated_html/jazelle.html" target="_blank" rel="noopener noreferrer">FractalFir 技術記事</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51076195" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">「Down the USB-C Rabbit Hole」：5.1kΩ CC 抵抗の省略や規格外変換アダプタが招く USB-C の罠</h3>
+        <p class="item-date">一次資料公開日: 2026-12-31</p>
+        <p class="item-summary">ネットワーク技術者の Chuck Carroll 氏が、安価な USB-C 給電イーサネットスイッチが 5.1kΩ の CC 抵抗を省いているため C-to-C ケーブルでは給電されず A-to-C でしか動かない問題や、USB-C 規格外のメス C→オス A 変換アダプタで挿す向きによって USB 2.0（480Mbps）へフォールバックする実体験を詳しく解説した。</p>
+        <div class="links">
+          <a class="src-link" href="https://chuck.is/usb-c/" target="_blank" rel="noopener noreferrer">Chuck Carroll ブログ</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51121362" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">「RSS is the modern web at a more sensible pace」：巨大SNSの代替としての RSS を再評価する個人エッセイ</h3>
+        <p class="item-date">一次資料公開日: 2026-12</p>
+        <p class="item-summary">ウェールズのブロガーが、時計や自動車が自由の道具から拘束へと転じた歴史になぞらえ、巨大プラットフォーム中心の SNS から離れて RSS リーダーで友人・個人ブログ・技術ニュースを自分のペースで読む心地よさを綴ったエッセイが HN で広く共感を集めている。</p>
+        <div class="links">
+          <a class="src-link" href="https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html" target="_blank" rel="noopener noreferrer">chrs.wales エッセイ</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51123718" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">科学計算の現場から語る「Why I love Julia」：1始まりインデックス・Pkg・juliaup の魅力</h3>
+        <p class="item-date">一次資料公開日: 2026-12-30</p>
+        <p class="item-summary">高エネルギー物理コード（JuliaHEP）をきっかけに Julia を使い始めた開発者が、動的型付けと LLVM JIT の両立、1始まりインデックスによる DP・行列記述の簡潔さ、プロジェクト環境と依存解決を統合した `Pkg`、バージョン管理 `juliaup` など、C++/Python/MATLAB と比較した Julia の強み7点をまとめた。</p>
+        <div class="links">
+          <a class="src-link" href="https://blog.ofdisorder.de/blogs/006.html" target="_blank" rel="noopener noreferrer">Artemis Blog Zone</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51116563" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>コンパイラ・形式検証・数学・AI・宇宙</h2>
+      <span class="section-count">7</span>
+    </div>
+    <div class="items">
+
+      <div class="item">
+        <h3 class="item-title">高速かつ形式検証済みの WebAssembly コンパイラ「Unute」の論文が公開（arXiv:2612.42643）</h3>
+        <p class="item-date">一次資料公開日: 2026-12-26</p>
+        <p class="item-summary">Shun Kashiwa 氏ら6名の研究チームは、Rocq（旧 Coq）で実装・形式検証された初の高速 WebAssembly 1.0 コンパイラ「Unute」を発表した。WasmCert-Coq と CompCert の意味論を基盤に、約2,400行の仕様と約4,000行のコンパイラ本体を人間が記述し、約5万行の証明を AI エージェントで約20時間かけて生成。SPEC 2006 の評価実験で本番 wasm2c と同等の速度、vWasm の2倍以上を達成した。</p>
+        <div class="links">
+          <a class="src-link" href="https://arxiv.org/abs/2612.42643" target="_blank" rel="noopener noreferrer">arXiv:2612.42643</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51115843" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">constantterm/gln 内の2つの独立したリーマン予想の合成証明を抽出した解説モノグラフ・構造監査が公開</h3>
+        <p class="item-date">一次資料公開日: 2026-12-30</p>
+        <p class="item-summary">MASS RESEARCH が匿名の大規模 Lean 4 リポジトリ `constantterm/gln`（約1,816万行）から、リーマン予想の互いに素な2つの合成証明（Proof A: 548ファイル、Proof B: 649ファイル）を抽出した解説モノグラフと構造監査を公開した（前回 2026-12-30 のリポジトリ公開からの続報）。両証明とも `sorry` やカスタム公理がなく、MIT の Andrew V. Sutherland 氏による独立検証トラッカーでも標準の3公理のみでカーネル検査を通過したと報告されている。</p>
+        <div class="links">
+          <a class="src-link" href="https://massr.net/maths/two-synthetic-rh/" target="_blank" rel="noopener noreferrer">MASS RESEARCH</a>
+          <a class="src-link" href="https://math.mit.edu/~drew/gln/" target="_blank" rel="noopener noreferrer">MIT 検証トラッカー</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51123175" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">Beeping Busy Beaver 新記録：BBB(3, 3) &gt; 10 ↑↑↑ 3 を達成する 3状態3記号チューリングマシン</h3>
+        <p class="item-date">一次資料公開日: 2026-12-08</p>
+        <p class="item-summary">計算理論研究ブログで、Scott Aaronson 氏が提唱した「Beeping Busy Beaver」問題の3状態3記号クラス `BBB(3, 3)` において、準停止（quasihalt / spinout）までのステップ数がペンテーション規模（`10 ↑↑↑ 3` 超）に達する新チャンピオンマシンが報告された。</p>
+        <div class="links">
+          <a class="src-link" href="https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html" target="_blank" rel="noopener noreferrer">Nick Drozd ブログ</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51125212" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">LLM の仕組みをバイグラムからトランスフォーマーまで視覚的に学べるガイド「How LLMs work」</h3>
+        <p class="item-date">一次資料公開日: 2026-12-29</p>
+        <p class="item-summary">Jonathan Huang 氏が 2026年12月29日、バイグラム言語モデルの確率表と自己回帰生成から、文脈長増加に伴う組み合わせ爆発の限界、トランスフォーマーによる確率分布出力までをブラウザ上のインタラクティブデモで解説する視覚ガイドを公開した。</p>
+        <div class="links">
+          <a class="src-link" href="https://www.jonathanlhuang.com/llms/" target="_blank" rel="noopener noreferrer">How LLMs work</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51120884" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">論文：自由記述の推敲タスクで AI モデルが人間の強く拒否する案を好む傾向（arXiv:2612.40127）</h3>
+        <p class="item-date">一次資料公開日: 2026-12-24</p>
+        <p class="item-summary">S. H. Lee 氏ら3名の研究チームが 2026年12月24日、オープンエンドな文章推敲・改訂領域において、LLM が人間の評価者が強く拒否する方向の変更を好んで選択する現象を分析したプレプリント論文（arXiv:2612.40127）を公開した。</p>
+        <div class="links">
+          <a class="src-link" href="https://arxiv.org/abs/2612.40127" target="_blank" rel="noopener noreferrer">arXiv:2612.40127</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51125566" target="_blank" rel="noopener noreferrer">HN</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">SpaceX、605基の衛星で月と地球を結ぶ通信・測位ネットワーク「Lunarlink」を米 FCC に申請（月面電波帯域の国際ルール議論も）</h3>
+        <p class="item-date">一次資料公開日: 2026-12-28〜29</p>
+        <p class="item-summary">SpaceX が月面・シスルナ空間向けに605基の衛星（耐用年数5年）で通信・測位・時刻同期を提供する「Lunarlink」計画を米 FCC へ申請した（申請番号 `SAT-LOA-20261228-00510`）。あわせて IEEE Spectrum は 2026年12月29日、アルテミス計画時代の月面ミッション増加に伴い、2027年に各国が月面電波スペクトラムの新たな国際ルールを協議する動きを報じている。</p>
+        <div class="links">
+          <a class="src-link" href="https://fccprod.servicenowservices.com/icfs?id=ibfs_application_summary&amp;number=SAT-LOA-20261228-00510" target="_blank" rel="noopener noreferrer">FCC ICFS 申請</a>
+          <a class="src-link" href="https://gigazine.net/news/20261230-spacex-lunarlink/" target="_blank" rel="noopener noreferrer">GIGAZINE</a>
+          <a class="src-link" href="https://spectrum.ieee.org/moon-radio-spectrum" target="_blank" rel="noopener noreferrer">IEEE Spectrum</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <h3 class="item-title">xkcd #3344「Full Control」</h3>
+        <p class="item-date">一次資料公開日: 2026-12-30</p>
+        <p class="item-summary">Randall Munroe 氏による 2026年12月30日公開の新作漫画「Full Control」。マウスオーバーテキストは “Unfortunately, the correlation was exactly zero; the field of statistics is grappling with the news that the null hypothesis is correct after all.”。</p>
+        <div class="links">
+          <a class="src-link" href="https://xkcd.com/3344/" target="_blank" rel="noopener noreferrer">xkcd #3344</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</article>
+</main>
 </body>
 </html>
