@@ -12,9 +12,16 @@ KEEP_DAYS = 10
 DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.html$")
 
 
+def _format_fallback_title(date_str: str) -> str:
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", date_str)
+    if m:
+        return f"{int(m.group(1))}年{int(m.group(2))}月{int(m.group(3))}日"
+    return date_str
+
+
 def extract_meta(text: str, date_str: str) -> tuple[str, str, int]:
     m_title = re.search(r"<title>(.*?)</title>", text, re.S | re.I)
-    title = html.unescape(m_title.group(1)).strip() if m_title else f"テックニュースまとめ — {date_str}"
+    title = html.unescape(m_title.group(1)).strip() if m_title else _format_fallback_title(date_str)
     m_desc = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', text, re.I)
     desc = html.unescape(m_desc.group(1)).strip() if m_desc else ""
     count = len(re.findall(r'<(?:article|div)\s+class="item"', text))
