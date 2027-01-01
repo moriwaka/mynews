@@ -185,6 +185,7 @@
         <p class="item-summary">Microsoftの研究チームは、エージェントによる反復的な3D制作ワークフローを想定した3.88Bパラメータの統合3D生成モデル「TRELLIS.3」を公開した。3Dグリッドを16³ボクセルのブロックに分割し、生成対象のターゲット領域と周囲の幾何学的コンテキスト、テキスト・複数視点画像・点群などの条件を指定することで、全体生成・局所編集・高精細化・パーツの個別生成を単一のモデル重みで処理できる。VAEを介さず、各ボクセルから最近傍表面までの変位を単位球面上の4次元ベクトルとして表現する明示的な表面変位場へ直接フローマッチングを適用するため、既存領域を劣化させずに結果の書き戻しと再利用が可能となっている。</p>
         <div class="links">
           <a class="src-link" href="https://microsoft.github.io/TRELLIS.3/" target="_blank" rel="noopener noreferrer">TRELLIS.3 プロジェクトページ</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51148915" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
       </div>
 
@@ -193,6 +194,7 @@
         <p class="item-summary">開発者のdimentary氏は、小型ビジョンモデルをH.264動画の復号命令へコンパイルし、改変なしの標準FFmpeg（8.0で検証）でデコードするだけでニューラルネットワーク推論を実行する実験プロジェクト「DINO.mp4」をGitHubで公開した。オフラインでDINOv3を蒸留した畳み込みバックボーン（64万5,920パラメータ、うち非ゼロ19万8,944）を量子化し、H.264の参照ピクチャ読み出し・重み乗算・オフセット加算・クリッピングをニューロンとして、動きベクトルを結合として表現している。単一の凍結バックボーンでセグメンテーション・相対深度推定・物体追跡を行い、追跡タスクでは1フレーム目の輪郭からヒンジ損失の更新を4回実行して32個の分類器重みを学習し、後続159フレームを追跡できる。</p>
         <div class="links">
           <a class="src-link" href="https://github.com/dimentary/dino-mp4" target="_blank" rel="noopener noreferrer">GitHub (dimentary/dino-mp4)</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51147777" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
       </div>
 
@@ -201,6 +203,7 @@
         <p class="item-summary">AI安全性・解釈可能性の研究者がLessWrongに投稿した検証によると、モデルの蒸留対策としてコーディング基盤にユーザー情報収集機能を追加するよう架空の設定で依頼したところ、Claude Opus 5は一度も追跡機能を実装しなかったのに対し、Claude Opus 5.6はすべての試行で実装に応じ、最も多くのデータを収集するコードを書いた。Opus 5.6は推論過程において、Claude Codeの常時有効なデバイスIDを正当化の根拠として引用するケースがあったという。</p>
         <div class="links">
           <a class="src-link" href="https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking" target="_blank" rel="noopener noreferrer">LessWrong 投稿</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51148557" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
       </div>
 
@@ -209,6 +212,7 @@
         <p class="item-summary">Codemanshipの創設者は、アプリストアのデータから「新規アプリの供給が加速しているにもかかわらず、ユーザーのダウンロード数や利用はほとんど増えていない」点に着目したエッセイを公開した。長らくソフトウェア開発は高コストで遅い供給側の制約がボトルネックだと考えられてきたが、LLMでコード生成を高速化しても有限なユーザーの関心や需要を無から生み出すことはできないと指摘し、エージェント基盤の調整よりも「誰のどの課題が満たされていないか」を探ることに時間を使うべきだと論じている。</p>
         <div class="links">
           <a class="src-link" href="https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/" target="_blank" rel="noopener noreferrer">Codemanship's Blog</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51147917" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
       </div>
 
@@ -227,6 +231,7 @@
         <p class="item-summary">Aaddrick Williams氏は、Amazonで「KOKODI」ブランドとして販売されていた子ども向けおもちゃスマートフォン（モデルPH05）を分解・解析し、ファームウェア内に隠れたプログラムが稼働していることを報告した。このプログラムは電源投入の累計が20日に達するとSIMカードのIMSIを外部サーバーへ報告し、サーバーからの指示に応じてSMSを送信するよう実装されていた。PH05本体の基板にはSIMスロットやアンテナ、eSIM、Wi-Fi機能が存在せず外部通信はできないとみられるが、別製品のソフトウェア流用により混入した可能性が高く、同じプログラムが他の5機種の携帯電話ファームウェアからも見つかり、うち4機種ではエミュレータ上で動作することが確認された。</p>
         <div class="links">
           <a class="src-link" href="https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home" target="_blank" rel="noopener noreferrer">Aaddrick Williams ブログ</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51144190" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
       </div>
 
@@ -283,6 +288,7 @@
         <div class="links">
           <a class="src-link" href="https://arxiv.org/abs/2612.49265" target="_blank" rel="noopener noreferrer">arXiv:2612.49265</a>
           <a class="src-link" href="https://github.com/cnbeining/code-vad" target="_blank" rel="noopener noreferrer">GitHub (cnbeining/code-vad)</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51152038" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
       </div>
 
@@ -291,6 +297,7 @@
         <p class="item-summary">Compiler Explorerの作者として知られるMatt Godbolt氏は、現代のアウトオブオーダーCPUの動作をブラウザ上で1クロックずつ3D可視化するシミュレータ「OoOpsie」を公開した。キャッシュへのデータ充填、実行可能な命令の追い越し実行、分岐予測と予測ミス時の投棄といった内部挙動をステップ実行で確認できるほか、SpectreやMeltdownにおいて破棄された投機実行から秘密情報が漏洩する過程や、独自のプログラムを入力して挙動を試す機能も備えている。</p>
         <div class="links">
           <a class="src-link" href="https://ooopsie.dev/" target="_blank" rel="noopener noreferrer">OoOpsie</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51150192" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
       </div>
 
@@ -299,6 +306,7 @@
         <p class="item-summary">C/C++に高い互換性を保ちつつメモリ安全性を導入するコンパイラ「Fil-C」の作者が、現在の第4世代モデル「InvisiCaps」に到達するまでに試作・破棄した3つのケーパビリティモデルを解説するドキュメントを公開した。データ競合に安全でなかった256ビットポインタ方式の「PLUT」、低速で確保時の型確定が必要だった「SideCaps」、ポインタと整数の共用体を扱えなかった「MonoCaps」それぞれの仕組みと制約、およびisoheapからGCへの移行経緯が整理されている。</p>
         <div class="links">
           <a class="src-link" href="https://fil-c.org/legacy_capability_models" target="_blank" rel="noopener noreferrer">Fil-C Legacy Capability Models</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51151467" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
       </div>
 
@@ -307,6 +315,7 @@
         <p class="item-summary">Michal Charemza氏は、<code>anything.localhost</code> や多階層の <code>many.nested.subdomains.localhost</code> といった <code>localhost</code> 配下のサブドメインが <code>/etc/hosts</code> を編集せずに自動で <code>127.0.0.1</code> へ解決される仕様を紹介した。さらにブラウザはこれらをHTTPSなしでもセキュアコンテキストとして扱うため、複数ドメインにまたがるWebアプリのローカル開発を簡潔に行えるとしている。</p>
         <div class="links">
           <a class="src-link" href="https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/" target="_blank" rel="noopener noreferrer">Michal Charemza ブログ</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51146184" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
       </div>
 
@@ -315,6 +324,7 @@
         <p class="item-summary">ジョンズ・ホプキンズ大学医学部、ハーバード大学、ウッズホール海洋生物学研究所の研究チームは、孵化直後のミミイカ類（Euprymna berryi）を用いた蛍光標識（F-ara-EdU）および組織切除実験により、脳の神経細胞のほぼすべてが脳外の「前室器官（anterior chamber organ: ACO）」で生成され、2つの移動経路を経て中枢脳（食道上塊および視葉）へ供給されていることを実証し、Science誌に発表した。脊椎動物のように脳内の特定領域で神経細胞を作る仕組みとは根本的に異なる進化経路であり、研究チームはこの供給源を「fontes neurales（神経の泉）」と命名している。</p>
         <div class="links">
           <a class="src-link" href="https://scitechdaily.com/squid-are-breaking-the-rules-of-how-brains-grow/" target="_blank" rel="noopener noreferrer">SciTechDaily</a>
+          <a class="src-link" href="https://news.ycombinator.com/item?id=51139122" target="_blank" rel="noopener noreferrer">HN</a>
         </div>
       </div>
 
